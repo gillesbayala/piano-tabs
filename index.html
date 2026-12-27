@@ -179,6 +179,9 @@
       .sm\:text-sm { font-size: 0.875rem; }
       .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
     }
+    @media (min-width: 768px) {
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
     @media (min-width: 1024px) {
       .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
@@ -217,7 +220,7 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-          🎹 Ton Pupitre Piano (5 Titres • 100% Hors-Ligne • Max 3 doigts)
+          🎹 Ton Pupitre Piano (8 Titres • 100% Hors-Ligne • Max 3 doigts)
         </span>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="btnWake" onclick="toggleWakeLock()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
@@ -228,7 +231,7 @@
           </button>
         </div>
       </div>
-      <div id="songTabs" class="flex overflow-x-auto sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-2 pb-1 sm:pb-0"></div>
+      <div id="songTabs" class="flex overflow-x-auto sm:grid sm:grid-cols-2 md:grid-cols-4 gap-2 pb-1 sm:pb-0"></div>
     </div>
 
     <!-- Active Song Header & Mode Controls -->
@@ -333,7 +336,7 @@
 
   <script>
 // =========================================================================
-    // 5-SONG REPERTOIRE DATA (100% 3-finger Right Hand + 1-finger Left Hand)
+    // 8-SONG REPERTOIRE DATA (100% 3-finger Right Hand + 1-finger Left Hand)
     // =========================================================================
     const SONGS = {
       iliona: {
@@ -1079,11 +1082,489 @@
             ]
           }
         ]
+      },
+
+      himalaya: {
+        id: 'himalaya',
+        shortTitle: 'Himalaya',
+        artist: 'Vacra & GIMS',
+        styleBadge: 'Afro-Pop / Mélodique • 126 BPM',
+        bpmDisplay: '126 BPM',
+        originalKey: 'C#m (Do# mineur)',
+        bpm: 126,
+        mp3: './himalaya.mp3',
+        ultraLabel: 'Mode Ultra-Zen (3 accords : F#m, C#m, B — retire G#m et E)',
+        rhythm: {
+          title: 'Accompagnement Afro-Pop ensoleillé (126 BPM)',
+          desc: 'Groove souple et aérien : plaque Basse MG + Accord MD sur le Temps 1, laisse planer, puis relance doucement la Main Droite sur le Temps 3.',
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Basse + Accord' },
+            { top: 'Temps 2', main: '· (Tenir) ·', sub: 'Laisse planer' },
+            { top: 'Temps 3', main: 'MD douce', sub: 'Rebond playa' },
+            { top: 'Temps 4', main: '· (Tenir) ·', sub: 'Prépare suite' }
+          ],
+          tip: '💡 Astuce magique : passe en mode "Touches Blanches (Transpose +4)" pour jouer toute la chanson sur Dm • Am • G • Em • C avec ZÉRO touche noire !',
+          demoLoop: ['IVm', 'Im', 'VII', 'Vm'],
+          patternType: 'rnb_chill'
+        },
+        ultraMerge: { Vm: 'VII', III: 'Im' },
+        slotOrder: ['IVm', 'Im', 'VII', 'Vm', 'III'],
+        ultraSlotOrder: ['IVm', 'Im', 'VII'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'C#m — Main Fixe',
+            subtitle: 'F#m • C#m • B • G#m • E',
+            banner: '🎹 <strong>Tonalité exacte du MP3 + Main Fixe</strong> : ta main droite reste posée entre Ré# et Do#, avec <strong>1 seul doigt qui change</strong> entre B, G#m et E !',
+            tip: '💡 Regarde B (Ré#-Fa#-Si) → G#m (Ré#-Sol#-Si) → E (Mi-Sol#-Si) : un seul doigt bouge d’une touche à chaque fois !',
+            chords: {
+              IVm: { name: 'F#m', frNotes: 'Fa# • La • Do#',   lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: '3 doigts' },
+              Im:  { name: 'C#m', frNotes: 'Mi • Sol# • Do#',  lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [64, 68, 73], rhFingers: [1, 2, 5], tag: 'Do# reste en place' },
+              VII: { name: 'B',   frNotes: 'Ré# • Fa# • Si',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [63, 66, 71], rhFingers: [1, 2, 5], tag: '3 doigts' },
+              Vm:  { name: 'G#m', frNotes: 'Ré# • Sol# • Si',  lhName: 'Sol# (G#2)',bassMidi: 44, rhMidis: [63, 68, 71], rhFingers: [1, 3, 5], tag: '1 seul doigt bouge' },
+              III: { name: 'E',   frNotes: 'Mi • Sol# • Si',   lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: '1 seul doigt bouge' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ 100% Touches Blanches !',
+            title: 'Am (Transpose +4)',
+            subtitle: 'Dm • Am • G • Em • C (0 touche noire)',
+            banner: '⚪ <strong>ZÉRO TOUCHE NOIRE DANS TOUTE LA CHANSON !</strong> Sur ton piano numérique, règle <strong>Transpose sur +4</strong> pour jouer uniquement sur des touches blanches par-dessus le MP3 !',
+            tip: '💡 En cochant en plus le Mode Ultra-Zen, toute la chanson tient sur 3 accords blancs ultra simples : Dm, Am et G !',
+            chords: {
+              IVm: { name: 'Dm', frNotes: 'Ré • Fa • La',  lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              Im:  { name: 'Am', frNotes: 'Mi • La • Do',  lhName: 'La (A2)',  bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              VII: { name: 'G',  frNotes: 'Ré • Sol • Si', lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              Vm:  { name: 'Em', frNotes: 'Mi • Sol • Si', lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 67, 71], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              III: { name: 'C',  frNotes: 'Mi • Sol • Do', lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'C#m — Accords de base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en positions fondamentales</strong> : uniquement des triades pures de 3 notes.',
+            tip: '💡 Zéro accord à 4 doigts.',
+            chords: {
+              IVm: { name: 'F#m', frNotes: 'Fa# • La • Do#',   lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              Im:  { name: 'C#m', frNotes: 'Do# • Mi • Sol#',  lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 64, 68], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              VII: { name: 'B',   frNotes: 'Si • Ré# • Fa#',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [71, 75, 78], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              Vm:  { name: 'G#m', frNotes: 'Sol# • Si • Ré#',  lhName: 'Sol# (G#2)',bassMidi: 44, rhMidis: [68, 71, 75], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              III: { name: 'E',   frNotes: 'Mi • Sol# • Si',   lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Fondamental' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro Piano & Voix (00:00 – 00:07)',
+            note: 'Accords doux de mise en place (Young Bouba • Big Ten)',
+            lines: [
+              { t: 0.0, segs: [ { slot: 'IVm', text: '[Intro]  • • • •   ' }, { slot: 'Im', text: '• • • •   ' }, { slot: 'VII', text: '(Big ' }, { slot: 'Vm', text: 'Ten)' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1 (GIMS)',
+            note: 'F#m dure 2 mesures (3,8 sec), puis C#m et B',
+            lines: [
+              { t: 7.6,  segs: [ { slot: 'IVm', text: "Te combler, j'suis bon qu'à ça, profites-en, j'suis de passage" } ] },
+              { t: 11.4, segs: [ { slot: 'Im', text: "Bien sûr, j'aimerais qu'on s'attache, " }, { slot: 'VII', text: 'mais ça serait vraiment pas sage' } ] },
+              { t: 15.2, segs: [ { slot: 'Im', text: 'Le teint bronzé, latina, tu devrais faire du mannequinat' } ] },
+              { t: 19.0, segs: [ { slot: 'Vm', text: 'Est-ce que tu voudrais être ma Sa' }, { slot: 'Im', text: 'rabi, ' }, { slot: 'VII', text: 'je serai ton Mufasa' } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain (GIMS)',
+            note: 'Accords plaqués planants : laisse bien résonner F#m (2 mesures), G#m, B',
+            lines: [
+              { t: 22.8, segs: [ { slot: 'IVm', text: "On s'parlait, j'disparais, c'est plus fort que moi" } ] },
+              { t: 26.5, segs: [ { slot: 'Vm', text: "J'disparais, mais " }, { slot: 'Im', text: "crois pas qu'tout " }, { slot: 'III', text: "s'arrête" } ] },
+              { t: 30.0, segs: [ { slot: 'IVm', text: "Quand je m'en vais, tu sais, c'est pour mieux revenir" } ] },
+              { t: 34.0, segs: [ { slot: 'Vm', text: 'Je reviendrai, ' }, { slot: 'VII', text: 'je te rejoindrai' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1 (GIMS puis Vacra)',
+            note: 'La grande boucle solaire F#m → C#m → B',
+            lines: [
+              { t: 38.0, segs: [ { slot: 'IVm', text: "Oh j'arrive, oublie la ville, " }, { slot: 'Im', text: "j'vais t'emmener à la playa, " }, { slot: 'VII', text: "loin d'ici en voyage" } ] },
+              { t: 45.7, segs: [ { slot: 'IVm', text: "Oui je t'ai promis une vie du style, " }, { slot: 'Im', text: "neige de l'Himalaya " }, { slot: 'VII', text: "et tout l'or des Mayas" } ] },
+              { t: 53.3, segs: [ { slot: 'Im', text: "J'veux pas paraître impoli, t'es passée, j'ai l'torticolis" } ] },
+              { t: 57.2, segs: [ { slot: 'Vm', text: "Est-ce que tu veux m'accompagner " }, { slot: 'IVm', text: 'apprendre la géogra' }, { slot: 'VII', text: 'phie ?' } ] },
+              { t: 61.0, segs: [ { slot: 'IVm', text: "Sur ma caisse j'ai mis l'sticker " }, { slot: 'Im', text: 'où y a marqué « bébé à bord »' } ] },
+              { t: 65.0, segs: [ { slot: 'Vm', text: 'Et une princesse dans mon ' }, { slot: 'VII', text: 'château fort, oh là là' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2 (Vacra)',
+            note: 'Groove léger et mélodique',
+            lines: [
+              { t: 68.6, segs: [ { slot: 'III', text: "Elle a mis la petite robe, et quand j'l'ai " }, { slot: 'VII', text: 'devant moi' } ] },
+              { t: 72.5, segs: [ { slot: 'IVm', text: "J'finis le cœur enrobé, " }, { slot: 'Im', text: "mais j'serai jamais ton " }, { slot: 'III', text: 'mec à toi' } ] },
+              { t: 76.2, segs: [ { slot: 'Vm', text: "Si tu m'croises avec le mauve, " }, { slot: 'IVm', text: "tu sais qu'on s'voit après" } ] },
+              { t: 80.2, segs: [ { slot: 'III', text: "M'en veux pas pour les minutes " }, { slot: 'VII', text: 'où je te snobe' } ] },
+              { t: 84.0, segs: [ { slot: 'Im', text: "Sa phobie, c'est les mecs à charge mentale et finan" }, { slot: 'Vm', text: 'cière' } ] },
+              { t: 88.0, segs: [ { slot: 'Im', text: "Depuis qu'on s'voit, elle s'pose un peu moins " }, { slot: 'IVm', text: "d'questions existen" }, { slot: 'VII', text: 'tielles' } ] },
+              { t: 91.5, segs: [ { slot: 'Im', text: "À deux, elle veut tout faire à patte, j'ai toujours pas vu sa p'tite auto" } ] },
+              { t: 95.3, segs: [ { slot: 'Vm', text: 'Et quand on sort le soir, ' }, { slot: 'III', text: "bah ouais j'la défends " }, { slot: 'VII', text: 'comme Chingotto' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2 (GIMS & Vacra)',
+            note: 'Même boucle que le Refrain 1',
+            lines: [
+              { t: 99.0,  segs: [ { slot: 'IVm', text: "Oh j'arrive, oublie la ville, " }, { slot: 'Im', text: "j'vais t'emmener à la playa, " }, { slot: 'VII', text: "loin d'ici en voyage" } ] },
+              { t: 106.7, segs: [ { slot: 'IVm', text: "Oui je t'ai promis une vie du style, " }, { slot: 'Im', text: "neige de l'Himalaya " }, { slot: 'VII', text: "et tout l'or des Mayas" } ] },
+              { t: 114.3, segs: [ { slot: 'Im', text: "J'veux pas paraître impoli, t'es passée, j'ai l'torticolis" } ] },
+              { t: 118.1, segs: [ { slot: 'Vm', text: "Est-ce que tu veux m'accompagner " }, { slot: 'IVm', text: 'apprendre la géogra' }, { slot: 'VII', text: 'phie ?' } ] },
+              { t: 122.0, segs: [ { slot: 'IVm', text: "Sur ma caisse j'ai mis l'sticker " }, { slot: 'Im', text: 'où y a marqué « bébé à bord »' } ] },
+              { t: 125.8, segs: [ { slot: 'Vm', text: 'Et une princesse dans mon ' }, { slot: 'VII', text: 'château fort, fort' } ] }
+            ]
+          },
+          {
+            title: 'Outro Piano-Voix (02:09 – 02:29)',
+            note: 'La batterie s’arrête : plaque simplement chaque accord et laisse vibrer !',
+            lines: [
+              { t: 129.5, segs: [ { slot: 'IVm', text: "On s'parlait, j'disparais, c'est plus fort que moi" } ] },
+              { t: 133.5, segs: [ { slot: 'Vm', text: "J'disparais, mais crois pas " }, { slot: 'VII', text: "qu'tout s'arrête" } ] },
+              { t: 137.1, segs: [ { slot: 'IVm', text: "Quand je m'en vais, tu sais, c'est pour mieux revenir" } ] },
+              { t: 141.0, segs: [ { slot: 'Vm', text: 'Je reviendrai, ' }, { slot: 'VII', text: 'je te rejoindrai...  [Tenir B jusqu’à la fin]' } ] }
+            ]
+          }
+        ]
+      },
+
+      un_mal_pour_un_bien: {
+        id: 'un_mal_pour_un_bien',
+        shortTitle: 'Un mal pour un bien',
+        artist: 'Marine & Danyl',
+        styleBadge: 'Pop Chanson Française • 81 BPM',
+        bpmDisplay: '81 BPM',
+        originalKey: 'A (La Majeur • F#m)',
+        bpm: 81,
+        mp3: './un_mal_pour_un_bien.mp3',
+        ultraLabel: 'Mode Ultra-Zen (4 accords : A, E, F#m, D — retire C# et Bm)',
+        rhythm: {
+          title: 'Accompagnement Piano Pop Lumineux (81 BPM)',
+          desc: 'Dans le Couplet, 1 accord par mesure (3 sec : A → C# → F#m → D). Dans le Refrain, ça tourne deux fois plus vite (2 temps par accord : Bm → E → A → F#m) !',
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Basse + Accord' },
+            { top: 'Temps 2', main: 'MD seule', sub: 'Pulsation pop' },
+            { top: 'Temps 3', main: 'MD seule', sub: 'Ou changement' },
+            { top: 'Temps 4', main: 'MD seule', sub: 'Relance douce' }
+          ],
+          tip: '💡 Comme Marine le chante ("J’reconnais les accords, c’est toujours la même boucle"), toute la chanson alterne seulement deux boucles très célèbres : Couplet (A → C# → F#m → D) et Refrain (Bm → E → A → F#m) !',
+          demoLoop: ['IIm', 'V', 'I', 'VIm'],
+          patternType: 'pop_quarters'
+        },
+        ultraMerge: { III: 'V', IIm: 'IV' },
+        slotOrder: ['I', 'III', 'VIm', 'IV', 'IIm', 'V'],
+        ultraSlotOrder: ['I', 'V', 'VIm', 'IV'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'La Majeur — Main Fixe',
+            subtitle: 'A • C# • F#m • D • Bm • E',
+            banner: '🎹 <strong>Tonalité exacte du MP3 + Main Fixe</strong> : regarde la boucle du Couplet A (Mi-La-Do#) → C# (Fa-Sol#-Do#) → F#m (Fa#-La-Do#) : <strong>ton petit doigt (5) reste posé sur Do# pendant les 3 accords</strong> !',
+            tip: '💡 Et dans le Refrain Bm (Ré-Fa#-Si) → E (Mi-Sol#-Si), ton petit doigt (5) reste posé sur le Si !',
+            chords: {
+              I:   { name: 'A',   frNotes: 'Mi • La • Do#',  lhName: 'La (A2)',   bassMidi: 45, rhMidis: [64, 69, 73], rhFingers: [1, 3, 5], tag: '3 doigts' },
+              III: { name: 'C#',  frNotes: 'Fa • Sol# • Do#',lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [65, 68, 73], rhFingers: [1, 2, 5], tag: 'Do# reste en place' },
+              VIm: { name: 'F#m', frNotes: 'Fa# • La • Do#', lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 5], tag: 'Do# reste en place' },
+              IV:  { name: 'D',   frNotes: 'Ré • Fa# • La',  lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 66, 69], rhFingers: [1, 2, 4], tag: '3 doigts' },
+              IIm: { name: 'Bm',  frNotes: 'Ré • Fa# • Si',  lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [62, 66, 71], rhFingers: [1, 2, 5], tag: '1 doigt change vs D' },
+              V:   { name: 'E',   frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Si reste en place' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ Touches Blanches',
+            title: 'Do Majeur (Transpose -3)',
+            subtitle: 'C • E • Am • F • Dm • G',
+            banner: '⚪ <strong>Version Touches Blanches (Transpose -3)</strong> : règle <strong>Transpose sur -3</strong> sur ton piano numérique pour jouer avec le MP3. En cochant le Mode Ultra-Zen (C, G, Am, F), tu as <strong>0 touche noire</strong> !',
+            tip: '💡 Même tonalité (La Majeur / Fa# mineur) que "Souvenirs" de Vacra et "Cœur de Pirate" de Tiakola : tu peux garder Transpose sur -3 pour les 3 morceaux d’affilée !',
+            chords: {
+              I:   { name: 'C',  frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              III: { name: 'E',  frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Optionnel en Zen' },
+              VIm: { name: 'Am', frNotes: 'Mi • La • Do',   lhName: 'La (A2)',  bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IV:  { name: 'F',  frNotes: 'Fa • La • Do',   lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              V:   { name: 'G',  frNotes: 'Ré • Sol • Si',  lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'La Majeur — Base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en état fondamental</strong> : triades de 3 notes à l’état fondamental.',
+            tip: '💡 Chaque accord utilise 3 doigts maximum.',
+            chords: {
+              I:   { name: 'A',   frNotes: 'La • Do# • Mi',  lhName: 'La (A2)',   bassMidi: 45, rhMidis: [69, 73, 76], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              III: { name: 'C#',  frNotes: 'Do# • Fa • Sol#',lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 65, 68], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              VIm: { name: 'F#m', frNotes: 'Fa# • La • Do#', lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              IV:  { name: 'D',   frNotes: 'Ré • Fa# • La',  lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 66, 69], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              IIm: { name: 'Bm',  frNotes: 'Si • Ré • Fa#',  lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [71, 74, 78], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              V:   { name: 'E',   frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Fondamental' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Couplet 1 (Marine — 00:03 – 00:29)',
+            note: 'La boucle emblématique A → C# → F#m → D (4 temps / 3 sec par accord)',
+            lines: [
+              { t: 3.5,  segs: [ { slot: 'I', text: "Comment aimer l'soleil sans avoir marché sous la pluie ?" } ] },
+              { t: 6.5,  segs: [ { slot: 'III', text: 'Comment prendre la lumière sans avoir connu la nuit ?' } ] },
+              { t: 9.5,  segs: [ { slot: 'VIm', text: 'Tu peux apprendre à courir mais tu vas devoir tomber' } ] },
+              { t: 12.5, segs: [ { slot: 'IV', text: 'Parfois faut toucher le fond avant de remonter' } ] },
+              { t: 15.5, segs: [ { slot: 'I', text: 'Les erreurs deviennent des leçons quand le temps les éclaire' } ] },
+              { t: 18.8, segs: [ { slot: 'III', text: "J'voulais éviter les chutes mais elles m'ont appris à l'faire" } ] },
+              { t: 22.0, segs: [ { slot: 'VIm', text: "La douceur de l'été arrive après l'froid d'l'hiver" } ] },
+              { t: 25.0, segs: [ { slot: 'IV', text: "Si je perds une bataille, c'est pour mieux gagner la guerre" } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain 1 (00:29 – 00:39)',
+            note: 'Accords tenus tout doux, puis petit stop à 00:38 avant le refrain !',
+            lines: [
+              { t: 29.0, segs: [ { slot: 'I', text: "J'reconnais... " }, { slot: 'III', text: 'les accords...' } ] },
+              { t: 34.8, segs: [ { slot: 'IV', text: "C'est toujours la même boucle, en boucle, " }, { slot: 'I', text: 'encore et encore...  (Stop)' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1 (00:40 – 01:06)',
+            note: 'Entraînant : 2 temps par accord sur Bm → E → A → F#m',
+            lines: [
+              { t: 39.8, segs: [ { slot: 'IIm', text: "J'me suis perdue, mais j'ai " }, { slot: 'V', text: 'rencontré du monde en chemin ' }, { slot: 'I', text: '(ah-ah-ah-ah) — ' }, { slot: 'VIm', text: 'Un mal pour un bien' } ] },
+              { t: 46.2, segs: [ { slot: 'IIm', text: "J'ai raté l'dernier train, " }, { slot: 'V', text: "on a parlé jusqu'au matin " }, { slot: 'I', text: '(ah-ah-ah-ah) — ' }, { slot: 'VIm', text: 'Un mal pour un bien' } ] },
+              { t: 52.3, segs: [ { slot: 'IIm', text: "J'en ai perdu du temps, " }, { slot: 'V', text: 'ça fait partie du plan ' }, { slot: 'I', text: '(ah-ah-ah-ah) — ' }, { slot: 'VIm', text: 'Un mal pour un bien' } ] },
+              { t: 58.6, segs: [ { slot: 'IIm', text: "Si ça m'a pris des années, " }, { slot: 'V', text: "peut-être qu'il le fallait " }, { slot: 'I', text: '(ah-ah-ah-ah) — ' }, { slot: 'IV', text: 'Un mal pour un bien' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2 (Danyl — 01:06 – 01:31)',
+            note: 'Départ doux puis retour de la boucle A → C# → F#m → D à 01:19',
+            lines: [
+              { t: 66.5, segs: [ { slot: 'I', text: "Comment tu peux célébrer si t'as pas peur de l'échec ?" } ] },
+              { t: 69.5, segs: [ { slot: 'IIm', text: "Comment tu peux t'forger sans connaître quelques chocs ?" } ] },
+              { t: 72.5, segs: [ { slot: 'VIm', text: "Tu f'ras des mauvais choix, ça changera pas grand-chose" } ] },
+              { t: 76.0, segs: [ { slot: 'IV', text: "Personne t'a d'mandé de mettre tout ce poids sur tes épaules" } ] },
+              { t: 79.0, segs: [ { slot: 'I', text: "Si c'est pas la bonne y a la prochaine, tu f'ras des plats avant les plongeons" } ] },
+              { t: 82.0, segs: [ { slot: 'III', text: 'Tu miseras tout sur des projets' } ] },
+              { t: 84.8, segs: [ { slot: 'VIm', text: 'Qui donneront que dalle mais tant pis' } ] },
+              { t: 87.8, segs: [ { slot: 'IV', text: "Avant l'calme plat y a la tempête, hmm-hmm-hmm" } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain 2 (Marine & Danyl)',
+            note: 'Piano seul aérien',
+            lines: [
+              { t: 91.5, segs: [ { slot: 'I', text: "J'reconnais... " }, { slot: 'III', text: 'les accords...' } ] },
+              { t: 97.5, segs: [ { slot: 'IV', text: "C'est toujours la même boucle, en boucle, " }, { slot: 'I', text: 'encore et encore...  (Stop)' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2 & Final Chanté (01:42 – 02:36)',
+            note: 'Même boucle Bm → E → A → F#m jusqu’à l’accord final de La Majeur !',
+            lines: [
+              { t: 102.8, segs: [ { slot: 'IIm', text: "J'me suis perdue, mais j'ai " }, { slot: 'V', text: 'rencontré du monde en chemin — ' }, { slot: 'I', text: 'Un mal ' }, { slot: 'VIm', text: 'pour un bien' } ] },
+              { t: 109.0, segs: [ { slot: 'IIm', text: "J'ai raté l'dernier train, " }, { slot: 'V', text: "on a parlé jusqu'au matin — " }, { slot: 'I', text: 'Un mal ' }, { slot: 'VIm', text: 'pour un bien' } ] },
+              { t: 115.2, segs: [ { slot: 'IIm', text: "J'en ai perdu du temps, " }, { slot: 'V', text: 'ça fait partie du plan — ' }, { slot: 'I', text: 'Un mal ' }, { slot: 'VIm', text: 'pour un bien' } ] },
+              { t: 121.5, segs: [ { slot: 'IIm', text: "Si ça m'a pris des années, " }, { slot: 'V', text: "peut-être qu'il le fallait — " }, { slot: 'I', text: 'Un mal ' }, { slot: 'VIm', text: 'pour un bien (la-la-yeah)' } ] },
+              { t: 128.0, segs: [ { slot: 'IIm', text: 'Un mal pour un, ' }, { slot: 'V', text: 'un mal pour un, ' }, { slot: 'VIm', text: 'un mal pour un ' }, { slot: 'IV', text: 'bien (la-la-yeah)' } ] },
+              { t: 134.5, segs: [ { slot: 'IIm', text: 'Un mal pour un, ' }, { slot: 'V', text: 'un mal pour un, ' }, { slot: 'VIm', text: 'un mal pour un ' }, { slot: 'IV', text: 'bien (la-la-yeah)' } ] },
+              { t: 141.0, segs: [ { slot: 'IIm', text: 'Un mal pour un, ' }, { slot: 'V', text: 'un mal pour un, ' }, { slot: 'VIm', text: 'un mal pour un ' }, { slot: 'IV', text: 'bien (la-la-yeah)' } ] },
+              { t: 147.5, segs: [ { slot: 'IIm', text: 'Un mal pour un, ' }, { slot: 'V', text: 'un mal pour un, ' }, { slot: 'VIm', text: 'un mal pour un ' }, { slot: 'IV', text: 'bien... ' }, { slot: 'I', text: '[Accord final A à 02:34]' } ] }
+            ]
+          }
+        ]
+      },
+
+      tricheur: {
+        id: 'tricheur',
+        shortTitle: 'Tricheur',
+        artist: 'Marine',
+        styleBadge: 'Pop / Chanson Française • 95 BPM',
+        bpmDisplay: '95 BPM',
+        originalKey: 'G#m (Sol# mineur harmonique)',
+        bpm: 95,
+        mp3: './tricheur.mp3',
+        ultraLabel: 'Mode Ultra-Zen (4 accords : G#m, C#m, F#, D# — retire B et E)',
+        rhythm: {
+          title: 'Accompagnement Pop Dramatique de "Tricheur" (95 BPM)',
+          desc: 'Chaque accord dure 1 mesure pleine (4 temps = 2,5 sec) ! Marque les 4 temps à la Main Droite avec la basse Main Gauche bien franche sur le Temps 1.',
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Impact franc' },
+            { top: 'Temps 2', main: 'MD sèche', sub: 'Pulsation pop' },
+            { top: 'Temps 3', main: 'MD sèche', sub: 'Pulsation pop' },
+            { top: 'Temps 4', main: 'MD sèche', sub: 'Tension suivante' }
+          ],
+          tip: '💡 Méga bon plan : active "Touches Blanches (Transpose -1)" ! En baissant ton piano numérique d’un seul demi-ton (-1), la chanson passe en La mineur (Am • Dm • E • F • G • C) — un confort royal sous les doigts !',
+          demoLoop: ['VI', 'VII', 'III', 'Im'],
+          patternType: 'pop_quarters'
+        },
+        ultraMerge: { III: 'Im', VI: 'IVm' },
+        slotOrder: ['Im', 'IVm', 'V', 'VI', 'VII', 'III'],
+        ultraSlotOrder: ['Im', 'IVm', 'VII', 'V'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'G#m — Main Fixe',
+            subtitle: 'G#m • C#m • D# • E • F# • B',
+            banner: '🎹 <strong>Tonalité exacte du MP3 + Main Fixe</strong> : tous les accords restent groupés autour du Sol# central, avec 3 doigts maximum à la main droite.',
+            tip: '💡 Entre G#m (Ré#-Sol#-Si), E (Mi-Sol#-Si) et B (Ré#-Fa#-Si), un seul doigt bouge à chaque changement !',
+            chords: {
+              Im:  { name: 'G#m', frNotes: 'Ré# • Sol# • Si',  lhName: 'Sol# (G#2)',bassMidi: 44, rhMidis: [63, 68, 71], rhFingers: [1, 3, 5], tag: '3 doigts' },
+              IVm: { name: 'C#m', frNotes: 'Mi • Sol# • Do#',  lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [64, 68, 73], rhFingers: [1, 2, 5], tag: 'Sol# reste en place' },
+              V:   { name: 'D#',  frNotes: 'Ré# • Sol • La#',  lhName: 'Ré# (D#3)', bassMidi: 51, rhMidis: [63, 67, 70], rhFingers: [1, 3, 5], tag: 'Pouce sur Ré#' },
+              VI:  { name: 'E',   frNotes: 'Mi • Sol# • Si',   lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: '1 doigt change vs G#m' },
+              VII: { name: 'F#',  frNotes: 'Do# • Fa# • La#',  lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [61, 66, 70], rhFingers: [1, 3, 5], tag: '3 doigts' },
+              III: { name: 'B',   frNotes: 'Ré# • Fa# • Si',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [63, 66, 71], rhFingers: [1, 2, 5], tag: '1 doigt change vs G#m' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ Touches Blanches (-1)',
+            title: 'Am (Transpose -1)',
+            subtitle: 'Am • Dm • E • F • G • C',
+            banner: '⚪ <strong>Quasi 100% touches blanches en baissant de -1 demi-ton !</strong> Règle <strong>Transpose sur -1</strong> sur ton piano numérique : 5 accords sur 6 sont 100% blancs (Am, Dm, F, G, C) et le seul accord coloré est E (1 touche noire) !',
+            tip: '💡 C’est la grille classique de la grande chanson française en La mineur : le Refrain devient tout simplement F → G → C → Am → Dm → G → E → Am !',
+            chords: {
+              Im:  { name: 'Am', frNotes: 'Mi • La • Do',   lhName: 'La (A2)',  bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IVm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              V:   { name: 'E',  frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: '1 touche noire' },
+              VI:  { name: 'F',  frNotes: 'Fa • La • Do',   lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              VII: { name: 'G',  frNotes: 'Ré • Sol • Si',  lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              III: { name: 'C',  frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'G#m — Accords de base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en état fondamental</strong> : triades de 3 notes sans 7e.',
+            tip: '💡 Chaque accord n’utilise que 3 doigts à la main droite.',
+            chords: {
+              Im:  { name: 'G#m', frNotes: 'Sol# • Si • Ré#',  lhName: 'Sol# (G#2)',bassMidi: 44, rhMidis: [68, 71, 75], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              IVm: { name: 'C#m', frNotes: 'Do# • Mi • Sol#',  lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 64, 68], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              V:   { name: 'D#',  frNotes: 'Ré# • Sol • La#',  lhName: 'Ré# (D#3)', bassMidi: 51, rhMidis: [63, 67, 70], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              VI:  { name: 'E',   frNotes: 'Mi • Sol# • Si',   lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              VII: { name: 'F#',  frNotes: 'Fa# • La# • Do#',  lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 70, 73], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              III: { name: 'B',   frNotes: 'Si • Ré# • Fa#',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [71, 75, 78], rhFingers: [1, 3, 5], tag: 'Fondamental' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro & Couplet 1 (00:00 – 00:23)',
+            note: '1 mesure (2,5 sec) par ligne — ambiance feutrée et ironique',
+            lines: [
+              { t: 0.0,  segs: [ { slot: 'Im', text: '(Mmm-mmh, hmm)' } ] },
+              { t: 2.8,  segs: [ { slot: 'IVm', text: "J'suis l'amour de ta vie, pour moi t'as tout quitté" } ] },
+              { t: 5.5,  segs: [ { slot: 'Im', text: "Aujourd'hui quand j'y repense, moi je sais pas qui t'es" } ] },
+              { t: 8.0,  segs: [ { slot: 'V', text: "Tu m'as écrit des romans, chanté des « je t'aime »" } ] },
+              { t: 10.5, segs: [ { slot: 'Im', text: "Tu m'envoies des bouquets et tu lui envoies les mêmes" } ] },
+              { t: 13.0, segs: [ { slot: 'IVm', text: "T'as hâte de me revoir, de t'poser dans mes bras" } ] },
+              { t: 15.6, segs: [ { slot: 'VII', text: "Mais ce soir, c'est elle qui s'endormira avec toi" } ] },
+              { t: 18.2, segs: [ { slot: 'V', text: 'Tu laisses aucune trace, tu fais tout en cachette' } ] },
+              { t: 20.8, segs: [ { slot: 'Im', text: 'Un peu comme la calvasse que tu gardes sous ta casquette' } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain 1 (00:23 – 00:29)',
+            note: 'Montée dramatique sur D# avant l’explosion du refrain',
+            lines: [
+              { t: 23.6, segs: [ { slot: 'IVm', text: "Mais j'ai tout découvert, " }, { slot: 'V', text: "tu pourras plus me la faire à l'envers !" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1 (00:29 – 00:50)',
+            note: 'Puissant : 1 accord franc par ligne courte (E → F# → B → G#m / C#m → F# → D# → G#m)',
+            lines: [
+              { t: 29.0, segs: [ { slot: 'VI', text: 'Mais dis-moi, ça fait quoi ?' } ] },
+              { t: 31.5, segs: [ { slot: 'VII', text: 'De porter tout ce poids' } ] },
+              { t: 34.2, segs: [ { slot: 'III', text: 'De te regarder droit' } ] },
+              { t: 36.6, segs: [ { slot: 'Im', text: "D'être un tricheur !" } ] },
+              { t: 38.8, segs: [ { slot: 'IVm', text: 'Comment tu gères tout ça ?' } ] },
+              { t: 41.5, segs: [ { slot: 'VII', text: 'Les deux vies à la fois' } ] },
+              { t: 44.0, segs: [ { slot: 'V', text: 'Et tes deux dames de cœur...' } ] },
+              { t: 47.2, segs: [ { slot: 'Im', text: 'Tricheur !  (Mmm-mmh, hmm)' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2 & Pré-Refrain 2 (00:50 – 01:17)',
+            note: 'Même grille que le Couplet 1',
+            lines: [
+              { t: 50.6, segs: [ { slot: 'IVm', text: "Je dois pas m'inquiéter, j'suis juste parano" } ] },
+              { t: 53.2, segs: [ { slot: 'Im', text: "Avec toutes tes histoires, tu m'retournes le cerveau" } ] },
+              { t: 55.8, segs: [ { slot: 'V', text: "Tu veux qu'on emménage, que je porte ton nom, mmh ?" } ] },
+              { t: 58.5, segs: [ { slot: 'Im', text: "Tu m'dis que c'est fini et qu'elle a fait ses cartons" } ] },
+              { t: 61.0, segs: [ { slot: 'IVm', text: "J'avais bien deviné que la journée s'rait mauvaise" } ] },
+              { t: 63.5, segs: [ { slot: 'Im', text: 'Quelle ironie que je comprenne tout un vendredi 13' } ] },
+              { t: 66.2, segs: [ { slot: 'V', text: "Dans ta vie, j'sais pas mais dans ta tête vous êtes plein" } ] },
+              { t: 68.8, segs: [ { slot: 'Im', text: "Non, je t'en veux même pas, et tu sais quoi je te plains" } ] },
+              { t: 71.8, segs: [ { slot: 'IVm', text: "Mais j'ai tout découvert, " }, { slot: 'V', text: "tu pourras plus me la faire à l'envers !" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2 (01:17 – 01:37)',
+            note: '',
+            lines: [
+              { t: 77.2, segs: [ { slot: 'VI', text: 'Mais dis-moi, ça fait quoi ?' } ] },
+              { t: 79.8, segs: [ { slot: 'VII', text: 'De porter tout ce poids' } ] },
+              { t: 82.3, segs: [ { slot: 'III', text: 'De te regarder droit' } ] },
+              { t: 84.8, segs: [ { slot: 'Im', text: "D'être un tricheur !" } ] },
+              { t: 87.2, segs: [ { slot: 'IVm', text: 'Comment tu gères tout ça ?' } ] },
+              { t: 89.6, segs: [ { slot: 'VII', text: 'Les deux vies à la fois' } ] },
+              { t: 92.2, segs: [ { slot: 'V', text: 'Et tes deux dames de cœur...' } ] }
+            ]
+          },
+          {
+            title: 'Pont Piano-Voix (01:37 – 01:57)',
+            note: 'Piano suspendu : plaque 1 seul accord par changement en laissant résonner !',
+            lines: [
+              { t: 97.2,  segs: [ { slot: 'IVm', text: "J'attends plus de toi " }, { slot: 'VII', text: 'ni mot ni par' }, { slot: 'III', text: 'don... ' }, { slot: 'Im', text: ' ' } ] },
+              { t: 102.5, segs: [ { slot: 'VII', text: 'Au fond je crois que ' }, { slot: 'III', text: "je l'ai tou" }, { slot: 'V', text: 'jours su... ' }, { slot: 'Im', text: ' ' } ] },
+              { t: 107.8, segs: [ { slot: 'IVm', text: "Mais maintenant, j'écouterai mon " }, { slot: 'VII', text: 'intuition...' } ] },
+              { t: 112.0, segs: [ { slot: 'IVm', text: "Ouais, j'ai tout découvert, " }, { slot: 'V', text: "tu pourras plus... me la faire à l'envers !" } ] }
+            ]
+          },
+          {
+            title: 'Double Refrain Final & Outro (01:58 – 02:40)',
+            note: '2 refrains enchaînés puis arrêt sec avant le dernier mot !',
+            lines: [
+              { t: 118.0, segs: [ { slot: 'VI', text: 'Mais dis-moi, ça fait quoi ?  ' }, { slot: 'VII', text: 'De porter tout ce poids' } ] },
+              { t: 122.8, segs: [ { slot: 'III', text: 'De te regarder droit, ' }, { slot: 'Im', text: "d'être un tricheur !" } ] },
+              { t: 127.5, segs: [ { slot: 'IVm', text: 'Comment tu gères tout ça ?  ' }, { slot: 'VII', text: 'Les deux vies à la fois' } ] },
+              { t: 132.5, segs: [ { slot: 'V', text: 'Et tes deux dames de cœur... ' }, { slot: 'IVm', text: '(me la faire à l’envers !)' } ] },
+              { t: 137.8, segs: [ { slot: 'VI', text: 'Mais dis-moi, ça fait quoi ?  ' }, { slot: 'VII', text: 'De porter tout ce poids' } ] },
+              { t: 142.5, segs: [ { slot: 'III', text: 'De te regarder droit, ' }, { slot: 'Im', text: "d'être un tricheur !" } ] },
+              { t: 148.0, segs: [ { slot: 'IVm', text: 'Comment tu gères tout ça ?  ' }, { slot: 'VII', text: 'Les deux vies à la fois' } ] },
+              { t: 152.5, segs: [ { slot: 'V', text: 'Et tes deux dames de cœur...' } ] },
+              { t: 157.5, segs: [ { slot: 'Im', text: 'Tricheur !   (Mmm-mmh, hmm... « Tocard. »)' } ] }
+            ]
+          }
+        ]
       }
     };
 
-    const SONG_ORDER = ['iliona', 'vacra', 'tiakola', 'inkompatible', 'inkompatible_live'];
-    let currentSongId = 'tiakola';
+    const SONG_ORDER = [
+      'iliona',
+      'vacra',
+      'tiakola',
+      'inkompatible',
+      'inkompatible_live',
+      'himalaya',
+      'un_mal_pour_un_bien',
+      'tricheur'
+    ];
+    let currentSongId = 'himalaya';
     let currentMode = 'close';
     let ultraSimple = false;
     let fontSizePx = 15;
@@ -1570,7 +2051,7 @@
     }
 
     // Initialize
-    selectSong('tiakola');
+    selectSong('himalaya');
   
 
     // Tablet Extras: Theme Switcher & Screen Wake Lock (keeps tablet awake on piano stand!)
