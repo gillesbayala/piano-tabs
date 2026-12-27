@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Piano Tabs" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Piano Tabs — Accompagnement 3 Doigts</title>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --card-border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #f59e0b;
+      --primary-foreground: #0f172a;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+    }
+    html.light-theme {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #d97706;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+    @media (min-width: 640px) { body { padding: 20px; } }
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .max-w-5xl { max-width: 64rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .border { border-width: 1px; border-style: solid; border-color: var(--border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+    .border-l-2 { border-left-width: 3px; border-left-style: solid; }
+    .border-transparent { border-left-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .ring-1 { box-shadow: 0 0 0 1.5px var(--primary); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-r-lg { border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pl-3 { padding-left: 0.75rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mr-0\.5 { margin-right: 0.15rem; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .w-full { width: 100%; }
+    .w-48 { width: 12rem; }
+    .w-72 { width: 18rem; }
+    .max-w-full { max-width: 100%; }
+    .max-w-\[90vw\] { max-width: 90vw; }
+    .min-w-0 { min-width: 0; }
+    .h-8 { height: 2rem; }
+    .h-auto { height: auto; }
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .overflow-hidden { overflow: hidden; }
+    .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-tight { letter-spacing: -0.015em; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.35; }
+    .leading-normal { line-height: 1.5; }
+    .align-bottom { vertical-align: bottom; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .hidden { display: none !important; }
+    .fixed { position: fixed; }
+    .bottom-4 { bottom: 1rem; }
+    .right-4 { right: 1rem; }
+    .z-50 { z-index: 50; }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45); }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .transition-all { transition: all 0.15s ease; }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    @media (min-width: 640px) {
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:pb-0 { padding-bottom: 0; }
+      .sm\:w-auto { width: auto; }
+      .sm\:grid { display: grid; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .chord-token {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.12s ease;
+      padding: 2px 3px;
+      border-radius: 4px;
+    }
+    .chord-token:hover, .chord-token:active {
+      background-color: var(--secondary);
+      text-decoration: underline;
+    }
+    .lyric-block {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .lyric-block.active-line {
+      background-color: var(--secondary);
+      border-left-color: var(--primary);
+    }
+    .groove-step.active-beat {
+      transform: scale(1.04);
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+</style>
+</head>
+<body>
+  <div class="max-w-5xl mx-auto space-y-4">
+
+    <!-- Tablet Top Bar with Anti-Sleep & Day/Night Pupitre Toggle -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+          🎹 Ton Pupitre Piano (5 Titres • 100% Hors-Ligne • Max 3 doigts)
+        </span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnWake" onclick="toggleWakeLock()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            🔆 Garder écran allumé
+          </button>
+          <button id="btnTheme" onclick="toggleTabletTheme()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            ☀️ Mode Jour
+          </button>
+        </div>
+      </div>
+      <div id="songTabs" class="flex overflow-x-auto sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-2 pb-1 sm:pb-0"></div>
+    </div>
+
+    <!-- Active Song Header & Mode Controls -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">
+              MG : 1 DOIGT • MD : 3 DOIGTS MAX
+            </span>
+            <span id="songMetaBadge" class="px-2 py-0.5 text-xs font-medium rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]"></span>
+          </div>
+          <h1 id="songTitle" class="text-xl sm:text-2xl font-bold tracking-tight truncate"></h1>
+          <p id="songSubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnScroll" onclick="toggleAutoScroll()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center gap-1.5">
+            <span id="scrollIcon">▶</span>
+            <span id="scrollLabel">Auto-Scroll</span>
+          </button>
+          <div class="flex items-center border border-[var(--border)] rounded-lg overflow-hidden text-xs">
+            <button onclick="changeScrollSpeed(-1)" class="px-2.5 py-1.5 bg-[var(--secondary)] text-[var(--secondary-foreground)]">−</button>
+            <span id="speedReadout" class="px-2 py-1.5 font-mono tabular-nums">1.0x</span>
+            <button onclick="changeScrollSpeed(1)" class="px-2.5 py-1.5 bg-[var(--secondary)] text-[var(--secondary-foreground)]">+</button>
+          </div>
+          <div class="flex items-center border border-[var(--border)] rounded-lg overflow-hidden text-xs">
+            <button onclick="changeFontSize(-1)" class="px-2.5 py-1.5 bg-[var(--secondary)] text-[var(--secondary-foreground)]">A−</button>
+            <button onclick="changeFontSize(1)" class="px-2.5 py-1.5 bg-[var(--secondary)] text-[var(--secondary-foreground)]">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--card-border)] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Choisis ton placement de main droite :
+          </span>
+          <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+            <input id="ultraSimpleToggle" type="checkbox" onchange="setUltraSimple(this.checked)" class="accent-[var(--primary)] rounded" />
+            <span id="ultraSimpleLabel" class="font-medium">Mode Ultra-Zen</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="modeButtons"></div>
+        <div id="modeBanner" class="text-xs px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]"></div>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+          <audio id="songAudio" preload="metadata" class="h-8 max-w-full"></audio>
+          <label id="uploadFallbackLabel" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer inline-flex items-center gap-1.5">
+            <span>🎵 Charger le MP3 de cette chanson</span>
+            <input id="fileInput" type="file" accept="audio/*" onchange="loadLocalAudio(event)" class="hidden" />
+          </label>
+          <span id="syncStatus" class="text-[var(--muted-foreground)]">Lance la lecture : les paroles défilent automatiquement !</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Piano Keyboards Card -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold">Accords d'accompagnement <span class="font-normal text-xs text-[var(--muted-foreground)]">(touche un clavier pour entendre Basse MG + Accord MD)</span></h2>
+        <span class="text-xs text-[var(--muted-foreground)]">
+          Doigts MD : <strong>1</strong>=Pouce • <strong>2</strong>=Index • <strong>3</strong>=Majeur • <strong>4</strong>=Annulaire • <strong>5</strong>=Auriculaire
+        </span>
+      </div>
+      <div id="pianoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <p id="transitionTip" class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]"></p>
+    </div>
+
+    <!-- Accompaniment Rhythm Pattern Card -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="rhythmTitle" class="text-sm font-bold"></h2>
+          <p id="rhythmDesc" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button id="btnGroove" onclick="togglePianoGroove()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">
+          ▶ Écouter l'accompagnement Piano
+        </button>
+      </div>
+      <div id="grooveBoxes" class="grid grid-cols-4 gap-2"></div>
+      <div id="rhythmTip" class="text-xs text-[var(--muted-foreground)] bg-[var(--secondary)] rounded-lg px-3 py-2"></div>
+    </div>
+
+    <!-- Lyrics & Chords Sheet -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-5" id="tabContainer"></div>
+
+  </div>
+
+  <!-- Floating Clicked-Chord Piano Toast -->
+  <div id="chordToast" class="fixed bottom-4 right-4 hidden bg-[var(--card)] border border-[var(--primary)] shadow-lg rounded-xl p-3 z-50 w-72 max-w-[90vw]">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <span id="toastTitle" class="text-xs font-bold"></span>
+      <button onclick="document.getElementById('chordToast').classList.add('hidden')" class="text-xs text-[var(--muted-foreground)] px-1">✕</button>
+    </div>
+    <div id="toastDiagram" class="w-full"></div>
+    <div id="toastNotes" class="text-xs text-[var(--muted-foreground)] mt-1.5 text-center"></div>
+  </div>
+
+  <script>
+// =========================================================================
+    // 5-SONG REPERTOIRE DATA (100% 3-finger Right Hand + 1-finger Left Hand)
+    // =========================================================================
+    const SONGS = {
+      iliona: {
+        id: 'iliona',
+        shortTitle: "Si tu m'aimes demain",
+        artist: 'Iliona',
+        styleBadge: 'Chanson Pop Piano • 105 BPM',
+        bpmDisplay: '105 BPM',
+        originalKey: 'F (Fa Majeur — 1 seule touche noire)',
+        bpm: 105,
+        mp3: './si_tu_maimes_demain.mp3',
+        ultraLabel: 'Mode Ultra-Zen (4 accords : F, Dm, Gm, C — retire A et Bb)',
+        rhythm: {
+          title: "Pattern d'accompagnement Piano Pop d'Iliona (105 BPM)",
+          desc: "Comme sur l'original d'Iliona : la Main Gauche tient la basse sur le Temps 1 pendant que la Main Droite pulse doucement les temps à 3 doigts.",
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Basse + Accord' },
+            { top: 'Temps 2', main: 'MD seule', sub: 'Pulsation douce' },
+            { top: 'Temps 3', main: 'MD seule', sub: 'Pulsation douce' },
+            { top: 'Temps 4', main: 'MD seule', sub: 'Relance légère' }
+          ],
+          tip: '💡 Astuce accompagnement : dans le refrain ("Con-cevoir la vie à deux..."), chaque accord dure exactement 4 temps (1 mesure entière : C → F → Dm → Gm). Plaque MG+MD sur 1, puis rebondis tranquillement MD sur 2, 3, 4 !',
+          demoLoop: ['V', 'I', 'VIm', 'IIm'],
+          patternType: 'pop_quarters'
+        },
+        ultraMerge: { III: 'I', IV: 'IIm' },
+        slotOrder: ['I', 'III', 'VIm', 'IIm', 'IV', 'V'],
+        ultraSlotOrder: ['I', 'VIm', 'IIm', 'V'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'Fa Majeur — Main Fixe',
+            subtitle: 'F • A • Dm • Gm • Bb • C',
+            banner: '🎹 <strong>Tonalité originale du MP3 + Main Fixe</strong> : le A7 (4 doigts) est remplacé par la triade <strong>A (3 doigts)</strong>, et tous les accords restent groupés autour du Fa central !',
+            tip: '💡 Regarde Dm (Ré-Fa-La), Gm (Ré-Sol-Sib) et Bb (Ré-Fa-Sib) : ton pouce (1) reste posé sur le Ré pendant les 3 accords !',
+            chords: {
+              I:   { name: 'F',  frNotes: 'Fa • La • Do',   lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '3 touches blanches' },
+              III: { name: 'A',  frNotes: 'Mi • La • Do#',  lhName: 'La (A2)',   bassMidi: 45, rhMidis: [64, 69, 73], rhFingers: [1, 3, 5], tag: 'Remplace A7 (3 doigts)' },
+              VIm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '3 touches blanches' },
+              IIm: { name: 'Gm', frNotes: 'Ré • Sol • Sib', lhName: 'Sol (G2)',  bassMidi: 43, rhMidis: [62, 67, 70], rhFingers: [1, 3, 4], tag: 'Pouce reste sur Ré' },
+              IV:  { name: 'Bb', frNotes: 'Ré • Fa • Sib',  lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [62, 65, 70], rhFingers: [1, 2, 4], tag: '1 doigt change vs Dm' },
+              V:   { name: 'C',  frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '3 touches blanches' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ Touches Blanches',
+            title: 'Do Majeur (Transpose +5)',
+            subtitle: 'C • E • Am • Dm • F • G',
+            banner: '⚪ <strong>Version Touches Blanches</strong> : en cochant le Mode Ultra-Zen ci-dessus (C, Am, Dm, G), tu as <strong>0 touche noire dans toute la chanson</strong> ! Sur piano numérique, règle <strong>Transpose sur +5</strong> (ou -7) pour jouer avec le MP3.',
+            tip: '💡 Idéal aussi sur piano acoustique pour chanter en s’accompagnant sans réfléchir aux dièses/bémols.',
+            chords: {
+              I:   { name: 'C',  frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              III: { name: 'E',  frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Optionnel en Zen' },
+              VIm: { name: 'Am', frNotes: 'Mi • La • Do',   lhName: 'La (A2)',  bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              IV:  { name: 'F',  frNotes: 'Fa • La • Do',   lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              V:   { name: 'G',  frNotes: 'Ré • Sol • Si',  lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'Fa Majeur — Base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité exacte du MP3 en état fondamental</strong> : quasiment la même empreinte de doigts (1-3-5) sur chaque accord, zéro accord à 4 doigts.',
+            tip: '💡 F, Dm et C sont composés à 100% de touches blanches !',
+            chords: {
+              I:   { name: 'F',  frNotes: 'Fa • La • Do',   lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '1-3-5 blanc' },
+              III: { name: 'A',  frNotes: 'La • Do# • Mi',  lhName: 'La (A2)',   bassMidi: 45, rhMidis: [69, 73, 76], rhFingers: [1, 3, 5], tag: '1 touche noire' },
+              VIm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 3, 5], tag: '1-3-5 blanc' },
+              IIm: { name: 'Gm', frNotes: 'Sol • Sib • Ré', lhName: 'Sol (G2)',  bassMidi: 43, rhMidis: [67, 70, 74], rhFingers: [1, 3, 5], tag: '1 touche noire' },
+              IV:  { name: 'Bb', frNotes: 'Sib • Ré • Fa',  lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [70, 74, 77], rhFingers: [1, 2, 5], tag: '1 touche noire' },
+              V:   { name: 'C',  frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: '1-3-5 blanc' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro Piano (00:04 – 00:23)',
+            note: 'Basse Do à 0:00, puis entrée du piano à 0:04 (2 tours de la grille Couplet)',
+            lines: [
+              { t: 4.5,  segs: [ { slot: 'I', text: '[Piano Tour 1]  • • • •   • • ' }, { slot: 'III', text: '• •   ' }, { slot: 'VIm', text: '• •   ' }, { slot: 'IIm', text: '• •   ' }, { slot: 'IV', text: '• •   ' }, { slot: 'V', text: '• •' } ] },
+              { t: 14.0, segs: [ { slot: 'I', text: '[Piano Tour 2]  • • • •   • • ' }, { slot: 'III', text: '• •   ' }, { slot: 'VIm', text: '• •   ' }, { slot: 'IIm', text: '• •   ' }, { slot: 'IV', text: '• •   ' }, { slot: 'V', text: '• •' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1',
+            note: 'F dure 6 temps, puis changement doux tous les 2 temps',
+            lines: [
+              { t: 23.0, segs: [ { slot: 'I', text: "Si tu m'aimes demain, on sera deux stars, à septante, " }, { slot: 'III', text: 'quatre-vingt' } ] },
+              { t: 27.5, segs: [ { slot: 'VIm', text: "Qui s'cachent le regard, " }, { slot: 'IIm', text: 'et qui rêvent ' }, { slot: 'IV', text: 'plus loin... ' }, { slot: 'V', text: ' ' } ] },
+              { t: 32.2, segs: [ { slot: 'I', text: "Si tu m'aimes demain, on brodera " }, { slot: 'III', text: 'des fleurs' } ] },
+              { t: 36.7, segs: [ { slot: 'VIm', text: 'Sur nos jeans troués, ' }, { slot: 'IIm', text: 'on dessinera ' }, { slot: 'IV', text: 'aux fans ' }, { slot: 'V', text: 'des cœurs' } ] },
+              { t: 41.3, segs: [ { slot: 'I', text: "Si tu m'aimes demain, on regardera " }, { slot: 'III', text: 'Paris' } ] },
+              { t: 45.9, segs: [ { slot: 'VIm', text: 'La semaine en émeute, ' }, { slot: 'IIm', text: 'le week-end ' }, { slot: 'IV', text: 'on fuira ' }, { slot: 'V', text: 'la ville' } ] },
+              { t: 50.5, segs: [ { slot: 'I', text: "Si tu m'aimes demain, à la télévi" }, { slot: 'III', text: 'sion' } ] },
+              { t: 55.0, segs: [ { slot: 'VIm', text: 'Ils passeront nos chansons, ' }, { slot: 'IIm', text: 'fausse poésie, ' }, { slot: 'IV', text: "on sera p't-être " }, { slot: 'IIm', text: 'des cons...' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1',
+            note: 'Large et aérien : 1 mesure pleine (4 temps) sur chaque accord !',
+            lines: [
+              { t: 61.5, segs: [ { slot: 'V', text: '-cevoir la ' }, { slot: 'I', text: 'vie à deux' } ] },
+              { t: 66.0, segs: [ { slot: 'VIm', text: 'Dommage, y avait ' }, { slot: 'IIm', text: 'pas mieux' } ] },
+              { t: 71.0, segs: [ { slot: 'V', text: 'Devoir se ' }, { slot: 'I', text: 'dire adieu' } ] },
+              { t: 75.3, segs: [ { slot: 'VIm', text: 'En tournée, ' }, { slot: 'IIm', text: 'pas heureux' } ] },
+              { t: 80.0, segs: [ { slot: 'V', text: 'Se retrouver ' }, { slot: 'I', text: 'comme de vieux' } ] },
+              { t: 84.3, segs: [ { slot: 'VIm', text: 'Fougueux, si ' }, { slot: 'IIm', text: "tu m'aimes..." } ] },
+              { t: 89.0, segs: [ { slot: 'V', text: 'Oh seulement si ' }, { slot: 'I', text: 'tu veux   [Pont Piano sur F]' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2',
+            note: 'Même accompagnement que le Couplet 1',
+            lines: [
+              { t: 96.5,  segs: [ { slot: 'I', text: "Mais si tu m'aimes demain, j'ferai un tas d'pho" }, { slot: 'III', text: 'tos' } ] },
+              { t: 100.5, segs: [ { slot: 'VIm', text: "Dans les chambres d'hôtel, " }, { slot: 'IIm', text: 'toi tu me peindras ' }, { slot: 'IV', text: 'sur le ' }, { slot: 'V', text: 'dos' } ] },
+              { t: 105.0, segs: [ { slot: 'I', text: "Si tu m'aimes demain, dans les soirées " }, { slot: 'III', text: 'chics' } ] },
+              { t: 109.8, segs: [ { slot: 'VIm', text: 'Les cheveux en pagaille, ' }, { slot: 'IIm', text: "on s'fera la malle, " }, { slot: 'IV', text: 'on donnera ' }, { slot: 'V', text: 'des disques' } ] },
+              { t: 114.3, segs: [ { slot: 'I', text: "Si tu m'aimes demain, je t'achèterai une " }, { slot: 'III', text: 'plage' } ] },
+              { t: 119.0, segs: [ { slot: 'VIm', text: "Le temps d'un été, " }, { slot: 'IIm', text: 'loin des journaux ' }, { slot: 'IV', text: 'qui crieront ' }, { slot: 'V', text: 'scandale' } ] },
+              { t: 123.5, segs: [ { slot: 'I', text: "Si tu m'aimes demain, dans un photoma" }, { slot: 'III', text: 'ton' } ] },
+              { t: 128.0, segs: [ { slot: 'VIm', text: 'On laissera de gros bisous, ' }, { slot: 'IIm', text: 'incognito, ' }, { slot: 'IV', text: "on sera p't-être " }, { slot: 'IIm', text: 'des cons...' } ] }
+            ]
+          },
+          {
+            title: 'Refrain Final & Outro',
+            note: 'Ralentir tout doucement sur la dernière phrase et laisser résonner F',
+            lines: [
+              { t: 134.8, segs: [ { slot: 'V', text: '-cevoir la ' }, { slot: 'I', text: 'vie à deux' } ] },
+              { t: 139.2, segs: [ { slot: 'VIm', text: 'Dommage, y avait ' }, { slot: 'IIm', text: 'pas mieux' } ] },
+              { t: 144.0, segs: [ { slot: 'V', text: 'Devoir se ' }, { slot: 'I', text: 'dire adieu' } ] },
+              { t: 148.4, segs: [ { slot: 'VIm', text: 'En tournée, ' }, { slot: 'IIm', text: 'pas heureux' } ] },
+              { t: 153.0, segs: [ { slot: 'V', text: 'Se retrouver ' }, { slot: 'I', text: 'comme de vieux' } ] },
+              { t: 157.5, segs: [ { slot: 'VIm', text: 'Fougueux, si ' }, { slot: 'IIm', text: "tu m'aimes..." } ] },
+              { t: 162.2, segs: [ { slot: 'V', text: 'Oh seulement si... ' }, { slot: 'I', text: 'tu veux... [Tenir F jusqu’à la fin]' } ] }
+            ]
+          }
+        ]
+      },
+
+      vacra: {
+        id: 'vacra',
+        shortTitle: 'Souvenirs',
+        artist: 'Vacra & Nemir',
+        styleBadge: 'R&B / Pop Urbaine • 96 BPM (Inédit)',
+        bpmDisplay: '96 BPM',
+        originalKey: 'F#m / A (Fa# mineur • La Majeur)',
+        bpm: 96,
+        mp3: './souvenirs.mp3',
+        ultraLabel: 'Mode Ultra-Zen (4 accords : Bm, E, A, F#m partout !)',
+        rhythm: {
+          title: "Accompagnement Piano R&B / Neo-Soul doux (96 BPM)",
+          desc: "Ambiance feutrée : plaque l'accord de 3 notes en douceur sur le Temps 1 avec la basse MG, puis ajoute un léger écho MD sur le Temps 3.",
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Plaqué velouté' },
+            { top: 'Temps 2', main: '· (Tenir) ·', sub: 'Laisse planer' },
+            { top: 'et (&) / 3', main: 'MD douce', sub: 'Petit écho R&B' },
+            { top: 'Temps 4', main: '· (Tenir) ·', sub: 'Prépare suite' }
+          ],
+          tip: '💡 Grille transcrite sur mesure depuis ton MP3 ! Active "Touches Blanches (Transpose -3)" si tu veux jouer toute la chanson sur 100% de touches blanches (Dm, G, C, Am).',
+          demoLoop: ['IIm', 'V', 'I', 'VIm'],
+          patternType: 'rnb_chill'
+        },
+        ultraMerge: { IV: 'IIm', IIIm: 'V' },
+        slotOrder: ['IIm', 'V', 'I', 'VIm', 'IIIm', 'IV'],
+        ultraSlotOrder: ['IIm', 'V', 'I', 'VIm'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'F#m — Main Fixe',
+            subtitle: 'Bm • E • A • F#m • C#m • D',
+            banner: '🎹 <strong>Tonalité exacte du MP3 + Main Fixe</strong> : tous les accords R&amp;B à 4 notes sont simplifiés en <strong>triades de 3 doigts</strong> qui s’enchaînent sans déplacer la main !',
+            tip: '💡 Regarde le Refrain : Bm (Ré-Fa#-Si) → E (Mi-Sol#-Si, le 5 reste sur Si) → A (Mi-La-Do#, le 1 reste sur Mi) → F#m (Fa#-La-Do#, un seul doigt bouge !).',
+            chords: {
+              IIm:  { name: 'Bm',  frNotes: 'Ré • Fa# • Si',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [62, 66, 71], rhFingers: [1, 2, 5], tag: '3 doigts' },
+              V:    { name: 'E',   frNotes: 'Mi • Sol# • Si',  lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Si reste en place' },
+              I:    { name: 'A',   frNotes: 'Mi • La • Do#',   lhName: 'La (A2)',   bassMidi: 45, rhMidis: [64, 69, 73], rhFingers: [1, 3, 5], tag: 'Mi reste en place' },
+              VIm:  { name: 'F#m', frNotes: 'Fa# • La • Do#',  lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: '1 seul doigt bouge' },
+              IIIm: { name: 'C#m', frNotes: 'Mi • Sol# • Do#', lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [64, 68, 73], rhFingers: [1, 2, 5], tag: 'Do# reste en place' },
+              IV:   { name: 'D',   frNotes: 'Ré • Fa# • La',   lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 66, 69], rhFingers: [1, 2, 4], tag: '3 doigts' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ 100% Touches Blanches !',
+            title: 'Am (Transpose -3)',
+            subtitle: 'Dm • G • C • Am • Em • F',
+            banner: '⚪ <strong>ZÉRO TOUCHE NOIRE DANS TOUTE LA CHANSON !</strong> Sur piano numérique, règle <strong>Transpose sur -3</strong> : tu joues uniquement sur les touches blanches tout en restant accordé au MP3 !',
+            tip: '💡 Même sans bouton Transpose, cette version 100% touches blanches est parfaite pour chanter en s’accompagnant.',
+            chords: {
+              IIm:  { name: 'Dm', frNotes: 'Ré • Fa • La',  lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              V:    { name: 'G',  frNotes: 'Ré • Sol • Si', lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              I:    { name: 'C',  frNotes: 'Mi • Sol • Do', lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              VIm:  { name: 'Am', frNotes: 'Mi • La • Do',  lhName: 'La (A2)',  bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIIm: { name: 'Em', frNotes: 'Mi • Sol • Si', lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 67, 71], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              IV:   { name: 'F',  frNotes: 'Fa • La • Do',  lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'F#m — Accords de base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en positions fondamentales</strong> : triades de 3 notes à l’état fondamental.',
+            tip: '💡 Chaque accord n’utilise que 3 doigts à la main droite.',
+            chords: {
+              IIm:  { name: 'Bm',  frNotes: 'Si • Ré • Fa#',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [71, 74, 78], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              V:    { name: 'E',   frNotes: 'Mi • Sol# • Si',  lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              I:    { name: 'A',   frNotes: 'La • Do# • Mi',   lhName: 'La (A2)',   bassMidi: 45, rhMidis: [69, 73, 76], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              VIm:  { name: 'F#m', frNotes: 'Fa# • La • Do#',  lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              IIIm: { name: 'C#m', frNotes: 'Do# • Mi • Sol#', lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 64, 68], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              IV:   { name: 'D',   frNotes: 'Ré • Fa# • La',   lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 66, 69], rhFingers: [1, 3, 5], tag: 'Fondamental' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro Piano & Slide (00:00 – 00:22)',
+            note: 'Accords plaqués très doux et rêveurs',
+            lines: [
+              { t: 0.0,  segs: [ { slot: 'IIm', text: '[Intro 1]  • • • •   ' }, { slot: 'V', text: '• • • •   ' }, { slot: 'I', text: '• • • •   ' }, { slot: 'VIm', text: '• • • •' } ] },
+              { t: 10.5, segs: [ { slot: 'IV', text: '[Intro 2]  • • • •   ' }, { slot: 'IIIm', text: '• • • •   ' }, { slot: 'VIm', text: '• • • •   (Tag à 0:20)' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1 (Vacra)',
+            note: '1 mesure (2,5 sec) par accord principal',
+            lines: [
+              { t: 22.5, segs: [ { slot: 'IIm', text: "J'ai vidé ma valise, rangé l'été, " }, { slot: 'IIIm', text: "trié tous les souvenirs où t'étais" } ] },
+              { t: 27.5, segs: [ { slot: 'IV', text: 'Ouvert une bouteille sans ' }, { slot: 'IIIm', text: 'rien avoir à ' }, { slot: 'VIm', text: 'fêter' } ] },
+              { t: 32.5, segs: [ { slot: 'I', text: "T'es l'genre de cadeau que " }, { slot: 'IIm', text: "j'voulais pas déballer" } ] },
+              { t: 35.0, segs: [ { slot: 'IIIm', text: "L'absence, le genre de galères que j'voulais nous épargner" } ] },
+              { t: 37.5, segs: [ { slot: 'VIm', text: "Mais tu vois... j'peux pas t'amener tout moi" } ] },
+              { t: 42.5, segs: [ { slot: 'IIm', text: 'En une soirée, t’es devenue mes journées, ' }, { slot: 'IIIm', text: "sans rien faire, j'crois qu't'étais surdouée" } ] },
+              { t: 47.5, segs: [ { slot: 'IV', text: "J'ai mes mots mêlés dans " }, { slot: 'IIIm', text: 'tes cheveux tressés, ' }, { slot: 'VIm', text: 'tout en voyant notre avenir rétrécir' } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain',
+            note: 'Laisse respirer le dernier accord sur "distance"',
+            lines: [
+              { t: 52.5, segs: [ { slot: 'I', text: "J'ai rien à dire, ma " }, { slot: 'IIm', text: 'feuille est blanche, bébé' } ] },
+              { t: 55.0, segs: [ { slot: 'IIIm', text: "Rends-moi triste même si c'est étrange" } ] },
+              { t: 57.5, segs: [ { slot: 'VIm', text: "Que j'me sente vivre même vide de sens, mais évite d'élargir la distance" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1',
+            note: 'La belle boucle II – V – I – VI (Bm → E → A → F#m)',
+            lines: [
+              { t: 62.5, segs: [ { slot: 'IIm', text: 'Souvenirs, souvenirs me rappellent ' }, { slot: 'V', text: "que j'répondrai qu'à tes appels" } ] },
+              { t: 67.5, segs: [ { slot: 'I', text: "J'ai encore ta silhouette sous mes paupières, " }, { slot: 'VIm', text: "souvenirs, donne-moi d'autres découvertes" } ] },
+              { t: 72.5, segs: [ { slot: 'IV', text: 'Souvenirs, souvenirs me rappellent ' }, { slot: 'IIIm', text: "que j'répondrai qu'à tes appels" } ] },
+              { t: 77.5, segs: [ { slot: 'VIm', text: "J'ai encore ta silhouette sous mes paupières, souvenirs, donne-moi d'autres découvertes" } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2 (Nemir)',
+            note: 'Même grille souple que le Couplet 1',
+            lines: [
+              { t: 82.5,  segs: [ { slot: 'IIm', text: "Cinq heures du mat' tu fumes au balcon, " }, { slot: 'IIIm', text: "on s'ennuie jamais, tu sais qu'j'aime l'action" } ] },
+              { t: 87.5,  segs: [ { slot: 'IV', text: "On l'a fait d'la meilleure des façons, " }, { slot: 'VIm', text: 'hôtel, cocktails, glaçons' } ] },
+              { t: 92.5,  segs: [ { slot: 'I', text: "J'sais pas comment on a fait pour oublier, tous les deux, " }, { slot: 'IIIm', text: "les bons moments qu'on a passés ensemble" } ] },
+              { t: 97.5,  segs: [ { slot: 'VIm', text: "Les souvenirs dans l'iPhone cassé, on s'l'était promis, je sais mais tout ça n'a duré qu'un temps" } ] },
+              { t: 102.5, segs: [ { slot: 'IIm', text: "En une soirée, t'es devenue mes journées, " }, { slot: 'IIIm', text: "j'me rappelle quand tu m'appelais bébé" } ] },
+              { t: 107.0, segs: [ { slot: 'V', text: "C'était réel, ça m'faisait rêver, " }, { slot: 'VIm', text: 'ton corps sur un dernier cliché' } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain 2',
+            note: '',
+            lines: [
+              { t: 112.0, segs: [ { slot: 'I', text: 'Y a rien à dire, ma ' }, { slot: 'IIm', text: 'feuille est blanche, bébé' } ] },
+              { t: 114.5, segs: [ { slot: 'IIIm', text: "Rends-moi triste même si c'est étrange" } ] },
+              { t: 117.0, segs: [ { slot: 'VIm', text: "Que j'me sente vivre même vide de sens, mais évite d'élargir la distance" } ] }
+            ]
+          },
+          {
+            title: 'Double Refrain Final (Vacra & Nemir)',
+            note: '2 tours complets de refrain',
+            lines: [
+              { t: 122.0, segs: [ { slot: 'IIm', text: 'Souvenirs, souvenirs me rappellent ' }, { slot: 'V', text: "que j'répondrai qu'à tes appels" } ] },
+              { t: 127.0, segs: [ { slot: 'I', text: "J'ai encore ta silhouette sous mes paupières, " }, { slot: 'VIm', text: "souvenirs, donne-moi d'autres découvertes" } ] },
+              { t: 132.0, segs: [ { slot: 'IV', text: 'Souvenirs, souvenirs me rappellent ' }, { slot: 'IIIm', text: "que j'répondrai qu'à tes appels" } ] },
+              { t: 137.0, segs: [ { slot: 'VIm', text: "J'ai encore ta silhouette sous mes paupières, souvenirs, donne-moi d'autres découvertes" } ] },
+              { t: 142.0, segs: [ { slot: 'IIm', text: 'Souvenirs, souvenirs me rappellent ' }, { slot: 'V', text: "que j'répondrai qu'à tes appels" } ] },
+              { t: 147.0, segs: [ { slot: 'I', text: "J'ai encore ta silhouette sous mes paupières, " }, { slot: 'VIm', text: "souvenirs, donne-moi d'autres découvertes" } ] },
+              { t: 152.0, segs: [ { slot: 'IV', text: 'Souvenirs, souvenirs me rappellent ' }, { slot: 'IIIm', text: "que j'répondrai qu'à tes appels" } ] },
+              { t: 157.0, segs: [ { slot: 'VIm', text: "J'ai encore ta silhouette sous mes paupières, souvenirs, donne-moi d'autres découvertes" } ] }
+            ]
+          },
+          {
+            title: 'Outro Instrumental (02:41 – Fin)',
+            note: 'Doux arpèges ou accords tenus jusqu’au fondu',
+            lines: [
+              { t: 162.0, segs: [ { slot: 'IIm', text: '[Outro 1]  • • • •   ' }, { slot: 'V', text: '• • • •   ' }, { slot: 'I', text: '• • • •   ' }, { slot: 'VIm', text: '• • • •' } ] },
+              { t: 172.0, segs: [ { slot: 'IV', text: '[Outro 2]  • • • •   ' }, { slot: 'IIIm', text: '• • • •   ' }, { slot: 'VIm', text: '[Laisser résonner]' } ] }
+            ]
+          }
+        ]
+      },
+
+      tiakola: {
+        id: 'tiakola',
+        shortTitle: 'Cœur De Pirate',
+        artist: 'Tiakola',
+        styleBadge: 'Afro-Mélodique / Piano • 71/142 BPM',
+        bpmDisplay: '71 BPM',
+        originalKey: 'F#m / A (Boucle unique D → E → C#m → F#m)',
+        bpm: 142,
+        mp3: './coeur_de_pirate.mp3',
+        ultraLabel: 'Mode Ultra-Zen (3 accords seulement : D, E, F#m — retire C#m)',
+        rhythm: {
+          title: 'Accompagnement Piano Mélodique de Tiakola (1 accord toutes les 1,7 sec)',
+          desc: "Toute la chanson repose sur la même boucle royale de 4 accords (D → E → C#m → F#m) ! Plaque Basse MG + Accord MD sur le 1, puis une caresse MD au milieu.",
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Basse + Accord' },
+            { top: 'Temps 2', main: '· (Tenir) ·', sub: 'Laisse vibrer' },
+            { top: 'Temps 3', main: 'MD douce', sub: 'Relance légère' },
+            { top: 'Temps 4', main: '· (Tenir) ·', sub: 'Accord suivant' }
+          ],
+          tip: '💡 Exactement la même tonalité que "Souvenirs" de Vacra ! Si tu actives "Touches Blanches (Transpose -3)", toute la chanson devient F → G → Em → Am : ZÉRO touche noire !',
+          demoLoop: ['IV', 'V', 'IIIm', 'VIm'],
+          patternType: 'rnb_chill'
+        },
+        ultraMerge: { IIIm: 'V' },
+        slotOrder: ['IV', 'V', 'IIIm', 'VIm'],
+        ultraSlotOrder: ['IV', 'V', 'VIm'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'F#m — Main Fixe',
+            subtitle: 'D • E • C#m • F#m (4 accords en boucle)',
+            banner: '🎹 <strong>Tonalité originale du MP3 + Main Fixe</strong> : entre E (Mi-Sol#-Si) et C#m (Mi-Sol#-Do#), <strong>un seul doigt bouge</strong> (l’auriculaire passe de Si à Do#) !',
+            tip: '💡 Et pour passer de C#m (Mi-Sol#-Do#) à F#m (Fa#-La-Do#), ton auriculaire reste ancré sur Do# !',
+            chords: {
+              IV:   { name: 'D',   frNotes: 'Ré • Fa# • La',   lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 66, 69], rhFingers: [1, 2, 4], tag: '3 doigts' },
+              V:    { name: 'E',   frNotes: 'Mi • Sol# • Si',  lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Monte d’1 cran' },
+              IIIm: { name: 'C#m', frNotes: 'Mi • Sol# • Do#', lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [64, 68, 73], rhFingers: [1, 2, 5], tag: '1 seul doigt bouge !' },
+              VIm:  { name: 'F#m', frNotes: 'Fa# • La • Do#',  lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 5], tag: 'Do# reste en place' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ 100% Touches Blanches !',
+            title: 'Am (Transpose -3)',
+            subtitle: 'F • G • Em • Am (0 touche noire)',
+            banner: '⚪ <strong>ZÉRO TOUCHE NOIRE DU DÉBUT À LA FIN !</strong> Règle <strong>Transpose sur -3</strong> sur ton piano numérique pour jouer F → G → Em → Am par-dessus le MP3 de Tiakola !',
+            tip: '💡 Regarde G (Sol-Si-Ré) → Em (Sol-Si-Mi) : seul le petit doigt monte d’une touche blanche !',
+            chords: {
+              IV:   { name: 'F',  frNotes: 'Fa • La • Do',  lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [65, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              V:    { name: 'G',  frNotes: 'Sol • Si • Ré', lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [67, 71, 74], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIIm: { name: 'Em', frNotes: 'Sol • Si • Mi', lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [67, 71, 76], rhFingers: [1, 2, 5], tag: '1 seul doigt bouge !' },
+              VIm:  { name: 'Am', frNotes: 'La • Do • Mi',  lhName: 'La (A2)',  bassMidi: 45, rhMidis: [69, 72, 76], rhFingers: [1, 2, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'F#m — Accords de base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en état fondamental</strong> : les 4 triades pures de 3 notes.',
+            tip: '💡 Zéro accord à 4 doigts.',
+            chords: {
+              IV:   { name: 'D',   frNotes: 'Ré • Fa# • La',   lhName: 'Ré (D3)',   bassMidi: 50, rhMidis: [62, 66, 69], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              V:    { name: 'E',   frNotes: 'Mi • Sol# • Si',  lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              IIIm: { name: 'C#m', frNotes: 'Do# • Mi • Sol#', lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 64, 68], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              VIm:  { name: 'F#m', frNotes: 'Fa# • La • Do#',  lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: 'Fondamental' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro Voix & Piano (00:00 – 00:14)',
+            note: 'Accords plaqués tout en douceur avec la voix féminine',
+            lines: [
+              { t: 0.0, segs: [ { slot: 'IV', text: "Il m'aime " }, { slot: 'V', text: 'encore, ' }, { slot: 'IIIm', text: "et toi tu m'aimes un peu " }, { slot: 'VIm', text: 'plus fort' } ] },
+              { t: 6.8, segs: [ { slot: 'IV', text: "Oui mais il m'aime " }, { slot: 'V', text: 'encore, ' }, { slot: 'IIIm', text: "et moi je t'aime un peu " }, { slot: 'VIm', text: 'plus fort' } ] }
+            ]
+          },
+          {
+            title: 'Hook "Cœur de pirate" (00:14 – 00:27)',
+            note: 'Entrée du beat mélodique sur la même boucle',
+            lines: [
+              { t: 13.8, segs: [ { slot: 'IV', text: 'Cœur de pirate (baby), ' }, { slot: 'V', text: 'cœur de pirate (baby), ' }, { slot: 'IIIm', text: 'cœur de pirate, cœur de pirate, ' }, { slot: 'VIm', text: 'cœur de pirate (baby)' } ] },
+              { t: 20.4, segs: [ { slot: 'IV', text: 'Cœur de pirate (baby), ' }, { slot: 'V', text: 'cœur de pirate (baby), ' }, { slot: 'IIIm', text: 'cœur de pirate (baby), ' }, { slot: 'VIm', text: 'cœur de pirate (hey)' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1 (Tiakola)',
+            note: '1 cycle complet D → E → C#m → F#m par ligne',
+            lines: [
+              { t: 27.2, segs: [ { slot: 'IV', text: "Cœur de pirate, je vis, j'agis comme un pi" }, { slot: 'V', text: 'rate, avec des cicatrices sur le vi' }, { slot: 'IIIm', text: "sage, j'pensais à toi sur le ri" }, { slot: 'VIm', text: 'vage' } ] },
+              { t: 34.0, segs: [ { slot: 'IV', text: "Maintenant j'te vois qu'à travers des i" }, { slot: 'V', text: "mages, il m'reste que des fleurs et des hom" }, { slot: 'IIIm', text: "mages, t'étais particulière et c'est dom" }, { slot: 'VIm', text: 'mage' } ] },
+              { t: 40.6, segs: [ { slot: 'IV', text: "Sur la route j'ai pris le mauvais vi" }, { slot: 'V', text: 'rage, toutes nos vidéos sont devenues vi' }, { slot: 'IIIm', text: "rales, j'étais l'seul à te voir sous ton pei" }, { slot: 'VIm', text: 'gnoir' } ] },
+              { t: 47.3, segs: [ { slot: 'IV', text: "J'voulais t'sauver de tous ces pira" }, { slot: 'V', text: 'nhas, la vie nous a pas fait de mi' }, { slot: 'IIIm', text: "racles — j'entends ta voix partout mais j'te vois " }, { slot: 'VIm', text: "pas, j'fais comme si t'étais là mais t'es plus là" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1',
+            note: 'Très chantant — laisse bien résonner les 3 notes de la main droite',
+            lines: [
+              { t: 54.2, segs: [ { slot: 'IV', text: "J'veux que tu " }, { slot: 'V', text: "m'aimes encore, " }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] },
+              { t: 61.0, segs: [ { slot: 'IV', text: "J'veux que tu " }, { slot: 'V', text: "m'aimes encore, " }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] },
+              { t: 67.6, segs: [ { slot: 'IV', text: "M'aimes en" }, { slot: 'V', text: 'core, ' }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] },
+              { t: 74.3, segs: [ { slot: 'IV', text: "J'veux que tu " }, { slot: 'V', text: "m'aimes encore, " }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2',
+            note: 'Toujours la même boucle fluide',
+            lines: [
+              { t: 81.0,  segs: [ { slot: 'IV', text: 'Cœur de pirate, ton message a été ' }, { slot: 'V', text: "lu et approuvé — ton départ m'a mis dans un trou " }, { slot: 'IIIm', text: "noir, on s'est perdus sans jamais s'retrou" }, { slot: 'VIm', text: 'ver' } ] },
+              { t: 87.8,  segs: [ { slot: 'IV', text: 'En te donnant le max que je pou' }, { slot: 'V', text: 'vais, nos sentiments sont toujours éprou' }, { slot: 'IIIm', text: 'vés, mais avec toi je n’ai pas su prou' }, { slot: 'VIm', text: 'ver (dans la vie y a du bon et du mauvais)' } ] },
+              { t: 94.5,  segs: [ { slot: 'IV', text: 'Ton 06-67 qui est sur ' }, { slot: 'V', text: "messagerie — dans le vide j'gratte des " }, { slot: 'IIIm', text: "textes, en parlant d'toi j'fais des " }, { slot: 'VIm', text: 'vues' } ] },
+              { t: 101.2, segs: [ { slot: 'IV', text: "Des jeux de mots, j'ai plus la force pour fédé" }, { slot: 'V', text: "rer donc j'm'isole — t'en fais pas, j'ai la force men" }, { slot: 'IIIm', text: 'tale pour surmonter les é' }, { slot: 'VIm', text: 'preuves' } ] }
+            ]
+          },
+          {
+            title: 'Pont Piano-Voix (01:47 – 02:01)',
+            note: 'Le beat s’allège : joue juste 1 bel accord plaqué par changement !',
+            lines: [
+              { t: 107.8, segs: [ { slot: 'IV', text: "J'crois qu'tu m'aimes en" }, { slot: 'V', text: "core, t'as honte de me le " }, { slot: 'IIIm', text: "dire, mais moi je veux t'entendre " }, { slot: 'VIm', text: 'plus fort' } ] },
+              { t: 114.6, segs: [ { slot: 'IV', text: "J'crois qu'tu m'aimes en" }, { slot: 'V', text: "core, t'as honte de me le " }, { slot: 'IIIm', text: "dire, mais moi je veux t'entendre " }, { slot: 'VIm', text: 'plus fort' } ] }
+            ]
+          },
+          {
+            title: 'Refrain Final (02:01 – 02:28)',
+            note: '',
+            lines: [
+              { t: 121.5, segs: [ { slot: 'IV', text: "J'veux que tu " }, { slot: 'V', text: "m'aimes encore, " }, { slot: 'IIIm', text: "(et toi tu m'aimes un peu) " }, { slot: 'VIm', text: 'plus fort' } ] },
+              { t: 128.2, segs: [ { slot: 'IV', text: "J'veux que tu " }, { slot: 'V', text: "m'aimes encore, " }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] },
+              { t: 135.0, segs: [ { slot: 'IV', text: "M'aimes en" }, { slot: 'V', text: 'core, ' }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] },
+              { t: 141.7, segs: [ { slot: 'IV', text: "J'veux que tu " }, { slot: 'V', text: "m'aimes encore, " }, { slot: 'IIIm', text: "mais j'veux l'entendre plus " }, { slot: 'VIm', text: 'fort' } ] }
+            ]
+          },
+          {
+            title: 'Outro "Cœur de pirate" & Effet Cassette Ralentie',
+            note: 'Info importante : à 02:42, le producteur ralentit la bande du MP3 (-4 demi-tons) pendant 15 sec',
+            lines: [
+              { t: 148.5, segs: [ { slot: 'IV', text: 'Cœur de pirate, ' }, { slot: 'V', text: 'cœur de pirate, ' }, { slot: 'IIIm', text: 'cœur de pirate, cœur de pirate, ' }, { slot: 'VIm', text: 'cœur de pirate' } ] },
+              { t: 155.2, segs: [ { slot: 'IV', text: 'Cœur de pirate, ' }, { slot: 'V', text: 'cœur de pirate, ' }, { slot: 'IIIm', text: 'cœur de pirate, ' }, { slot: 'VIm', text: 'cœur de pirate' } ] },
+              { t: 162.0, segs: [ { slot: 'VIm', text: '[02:42 — Effet vinyle ralenti sur le MP3 : laisse résonner ton dernier accord pour conclure !]' } ] }
+            ]
+          }
+        ]
+      },
+
+      inkompatible: {
+        id: 'inkompatible',
+        shortTitle: 'INKOMPATIBLE',
+        artist: 'Ismatricule & Ajar (Studio)',
+        styleBadge: 'Kompa / Pop Studio • 90 BPM',
+        bpmDisplay: '90 BPM',
+        originalKey: 'Fm (Fa mineur)',
+        bpm: 90,
+        mp3: './inkompatible.mp3',
+        ultraLabel: 'Mode Ultra-Zen (3 accords : Fm, Bbm, C — retire Ab)',
+        rhythm: {
+          title: 'Accompagnement Piano Kompa (90 BPM — 2 temps par accord)',
+          desc: 'Chaque accord dure 2 temps : Basse MG + Accord MD sur le 1, puis petit rebond de la main droite sur le 2.',
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Basse + Accord' },
+            { top: 'et (&)', main: '· (Tenir) ·', sub: 'Laisse sonner' },
+            { top: 'Temps 2', main: 'MD seule', sub: 'Rebond accord' },
+            { top: 'et (&)', main: 'MG douce', sub: 'Rebond Kompa' }
+          ],
+          tip: '💡 Toute la chanson tourne sur la même boucle de 4 accords du début à la fin !',
+          demoLoop: ['Im', 'III', 'IVm', 'V'],
+          patternType: 'kompa_2beat'
+        },
+        ultraMerge: { III: 'Im' },
+        slotOrder: ['Im', 'III', 'IVm', 'V'],
+        ultraSlotOrder: ['Im', 'IVm', 'V'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'Fm — Main Fixe',
+            subtitle: 'Fm • Ab • Bbm • C (sans sauter)',
+            banner: '🎹 <strong>Tonalité exacte du MP3 + Main Fixe</strong> : entre Fm (Fa-Lab-Do) et Ab (Mib-Lab-Do), <strong>un seul doigt bouge</strong> !',
+            tip: '💡 Ta main droite reste dans un mouchoir de poche autour du Lab et du Do pendant tout le morceau.',
+            chords: {
+              Im:  { name: 'Fm',  frNotes: 'Fa • Lab • Do',  lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 68, 72], rhFingers: [1, 2, 4], tag: '3 doigts' },
+              III: { name: 'Ab',  frNotes: 'Mib • Lab • Do', lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [63, 68, 72], rhFingers: [1, 2, 4], tag: '1 seul doigt bouge' },
+              IVm: { name: 'Bbm', frNotes: 'Fa • Sib • Réb', lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [65, 70, 73], rhFingers: [1, 3, 4], tag: 'Pouce sur Fa' },
+              V:   { name: 'C',   frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ Touches Blanches',
+            title: 'Am (Transpose -4)',
+            subtitle: 'Am • C • Dm • E',
+            banner: '⚪ <strong>Quasi 100% touches blanches + Main Fixe</strong> : règle <strong>Transpose sur -4</strong> sur ton piano numérique pour jouer avec le MP3 (ou joue tel quel pour chanter seul) !',
+            tip: '💡 Entre Am (Mi-La-Do) et C (Mi-Sol-Do), seul le doigt du milieu descend d’une touche blanche.',
+            chords: {
+              Im:  { name: 'Am', frNotes: 'Mi • La • Do',   lhName: 'La (A2)', bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              III: { name: 'C',  frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)', bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              IVm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)', bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              V:   { name: 'E',  frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)', bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: '1 touche noire' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'Fm — Accords de base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité exacte du MP3 en état fondamental</strong> : 3 notes pures par accord.',
+            tip: '💡 Zéro accord de 7e à 4 doigts.',
+            chords: {
+              Im:  { name: 'Fm',  frNotes: 'Fa • Lab • Do',  lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 68, 72], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              III: { name: 'Ab',  frNotes: 'Lab • Do • Mib', lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [68, 72, 75], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              IVm: { name: 'Bbm', frNotes: 'Sib • Réb • Fa', lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [70, 73, 77], rhFingers: [1, 2, 5], tag: 'Fondamental' },
+              V:   { name: 'C',   frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: '100% blanc' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro / Hook',
+            note: '2 temps par accord',
+            lines: [
+              { t: 0.0,  segs: [ { slot: 'Im', text: 'Mmm-' }, { slot: 'IVm', text: 'hmm, ' }, { slot: 'V', text: "c'est pas l'bon pour " }, { slot: 'Im', text: 'toi' } ] },
+              { t: 4.8,  segs: [ { slot: 'III', text: 'Mmm-hmm, donc bon ' }, { slot: 'IVm', text: 'débarras' } ] },
+              { t: 7.5,  segs: [ { slot: null, text: 'Mmm-hmm, ne ' }, { slot: 'V', text: 'gâche pas ton ' }, { slot: 'Im', text: 'prime' } ] },
+              { t: 10.2, segs: [ { slot: 'III', text: 'Mmm-hmm, pour un ' }, { slot: 'IVm', text: 'mec comme ça' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1',
+            note: '',
+            lines: [
+              { t: 13.0, segs: [ { slot: 'V', text: "Ça s'voit qu'c'est pas le bon pour " }, { slot: 'Im', text: 'toi' } ] },
+              { t: 15.8, segs: [ { slot: 'III', text: "On dirait qu't'es sa " }, { slot: 'IVm', text: 'mère, pas sa co' }, { slot: 'V', text: 'pine' } ] },
+              { t: 18.8, segs: [ { slot: null, text: 'Tu lui décrocherais les é' }, { slot: 'Im', text: 'toiles' } ] },
+              { t: 21.6, segs: [ { slot: 'III', text: "Alors qu'il t'décroche " }, { slot: 'IVm', text: 'pas un sou' }, { slot: 'V', text: 'rire' } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain',
+            note: 'Stop net sur le dernier accord avant le refrain',
+            lines: [
+              { t: 24.8, segs: [ { slot: null, text: "C'est lui qui te " }, { slot: 'Im', text: 'fait du mal ' }, { slot: 'III', text: '(du mal, du mal)' } ] },
+              { t: 28.5, segs: [ { slot: 'IVm', text: "Mais c'est toi qui t'ex" }, { slot: 'V', text: "cuses (c'est toi qui t'excuses)" } ] },
+              { t: 31.2, segs: [ { slot: 'Im', text: "Tu penses qu'il changera pour " }, { slot: 'III', text: 'toi' } ] },
+              { t: 33.6, segs: [ { slot: 'IVm', text: 'Et tout le monde te dira ' }, { slot: 'V', text: "que c'est... (Stop)" } ] }
+            ]
+          },
+          {
+            title: 'Refrain',
+            note: 'Groove Kompa plein !',
+            lines: [
+              { t: 35.2, segs: [ { slot: 'V', text: "C'est inkompa" }, { slot: 'Im', text: 'tible' } ] },
+              { t: 38.2, segs: [ { slot: 'III', text: "Comme un facho et la sauce algé'" } ] },
+              { t: 40.0, segs: [ { slot: 'IVm', text: "C'est in" }, { slot: 'V', text: 'kompa' }, { slot: 'Im', text: 'tible' } ] },
+              { t: 43.2, segs: [ { slot: 'III', text: "Comme un Marseillais et l'PSG" } ] },
+              { t: 45.0, segs: [ { slot: 'IVm', text: 'Va lui dire : « Toi et ' }, { slot: 'V', text: "moi ça va pas l'" }, { slot: 'Im', text: 'faire »' } ] },
+              { t: 48.2, segs: [ { slot: 'III', text: "(Na-na-na-na-na) Non non ça va pas l'faire" } ] },
+              { t: 50.4, segs: [ { slot: 'IVm', text: "C'est in" }, { slot: 'V', text: 'kompa' }, { slot: 'Im', text: 'tible' } ] },
+              { t: 53.6, segs: [ { slot: 'III', text: "Qu'il aille se faire, mmm-hmm" } ] }
+            ]
+          },
+          {
+            title: 'Post-Refrain & Couplet 2',
+            note: '',
+            lines: [
+              { t: 55.5, segs: [ { slot: 'IVm', text: 'Mmm-hmm, ' }, { slot: 'V', text: "c'est pas l'bon pour " }, { slot: 'Im', text: 'toi' } ] },
+              { t: 59.5, segs: [ { slot: 'III', text: 'Mmm-hmm, donc bon ' }, { slot: 'IVm', text: 'débarras' } ] },
+              { t: 62.5, segs: [ { slot: 'V', text: 'Ne gâche pas ton ' }, { slot: 'Im', text: 'prime' } ] },
+              { t: 65.0, segs: [ { slot: 'III', text: 'Mmm-hmm, pour un ' }, { slot: 'IVm', text: 'mec comme ça' } ] },
+              { t: 67.8, segs: [ { slot: 'V', text: "Il met jamais d'photos avec " }, { slot: 'Im', text: 'toi' } ] },
+              { t: 70.6, segs: [ { slot: 'III', text: "Y'a qu'des culs dans " }, { slot: 'IVm', text: 'ses abos In' }, { slot: 'V', text: 'sta' } ] },
+              { t: 74.2, segs: [ { slot: 'Im', text: "Tu veux marier quelqu'un qui " }, { slot: 'III', text: "t'aime pas" } ] },
+              { t: 77.2, segs: [ { slot: 'IVm', text: 'Et tout le monde te dira ' }, { slot: 'V', text: "que c'est... (Stop)" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2, Solo & Final',
+            note: 'Même boucle jusqu’aux cuivres de fin',
+            lines: [
+              { t: 79.2,  segs: [ { slot: 'V', text: "C'est inkompa" }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: "Comme un facho et la sauce algé'" } ] },
+              { t: 84.0,  segs: [ { slot: 'IVm', text: "C'est in" }, { slot: 'V', text: 'kompa' }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: "Comme un Marseillais et l'PSG" } ] },
+              { t: 89.2,  segs: [ { slot: 'IVm', text: 'Va lui dire : « Toi et ' }, { slot: 'V', text: "moi ça va pas l'" }, { slot: 'Im', text: 'faire » — ' }, { slot: 'III', text: "Non non ça va pas l'faire" } ] },
+              { t: 94.5,  segs: [ { slot: 'IVm', text: "C'est in" }, { slot: 'V', text: 'kompa' }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: "Qu'il aille se faire..." } ] },
+              { t: 99.5,  segs: [ { slot: 'IVm', text: '[Solo Synthé x3 tours]  ' }, { slot: 'V', text: '• • • •   ' }, { slot: 'Im', text: '• • • •   ' }, { slot: 'III', text: '• • • •' } ] },
+              { t: 116.0, segs: [ { slot: 'IVm', text: 'Et tout le monde te dira ' }, { slot: 'V', text: "que c'est..." } ] },
+              { t: 120.0, segs: [ { slot: 'Im', text: "C'est in" }, { slot: 'III', text: 'kompa' }, { slot: 'IVm', text: 'ti-' }, { slot: 'V', text: 'i-ble  (x4)' } ] },
+              { t: 141.2, segs: [ { slot: 'Im', text: "Qu'il aille se faire, " }, { slot: 'III', text: 'mmm-hmm   [Outro Cuivres sur la même boucle]' } ] }
+            ]
+          }
+        ]
+      },
+
+      inkompatible_live: {
+        id: 'inkompatible_live',
+        shortTitle: 'INKOMPATIBLE (Live)',
+        artist: 'Ismatricule & Ajar (Live Session)',
+        styleBadge: 'Live Cuivres & Gospel • 90 BPM',
+        bpmDisplay: '90 BPM',
+        originalKey: 'Fm (Mêmes 4 accords que la version Studio !)',
+        bpm: 90,
+        mp3: './inkompatible_live.mp3',
+        ultraLabel: 'Mode Ultra-Zen (3 accords : Fm, Bbm, C — retire Ab)',
+        rhythm: {
+          title: 'Accompagnement Live Session Cuivres & Chœurs (90 BPM)',
+          desc: 'Sur cette version Live longue (3m48), alterne le rebond Kompa dans les refrains et de grands accords plaqués tenus pendant le Pont Gospel (01:32) !',
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Impact Cuivres' },
+            { top: 'et (&)', main: '· (Tenir) ·', sub: 'Laisse sonner' },
+            { top: 'Temps 2', main: 'MD seule', sub: 'Rebond Kompa' },
+            { top: 'et (&)', main: 'MG douce', sub: 'Relance basse' }
+          ],
+          tip: '💡 Bonne nouvelle : l’intro cuivres, le Pont Chœurs Gospel (01:32), le grand Solo Kompa (02:14) et les "Pa-la-la" finaux (02:59) tournent TOUS sur les 4 mêmes accords (Fm → Ab → Bbm → C) !',
+          demoLoop: ['Im', 'III', 'IVm', 'V'],
+          patternType: 'kompa_2beat'
+        },
+        ultraMerge: { III: 'Im' },
+        slotOrder: ['Im', 'III', 'IVm', 'V'],
+        ultraSlotOrder: ['Im', 'IVm', 'V'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'Fm — Main Fixe',
+            subtitle: 'Fm • Ab • Bbm • C (sans sauter)',
+            banner: '🎹 <strong>Tonalité exacte de la Live Session + Main Fixe</strong> : exactement les mêmes positions à 3 doigts que la version Studio !',
+            tip: '💡 Sur le Pont Gospel à 01:32, plaque simplement chaque accord 2 temps en laissant résonner la pédale.',
+            chords: {
+              Im:  { name: 'Fm',  frNotes: 'Fa • Lab • Do',  lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 68, 72], rhFingers: [1, 2, 4], tag: '3 doigts' },
+              III: { name: 'Ab',  frNotes: 'Mib • Lab • Do', lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [63, 68, 72], rhFingers: [1, 2, 4], tag: '1 seul doigt bouge' },
+              IVm: { name: 'Bbm', frNotes: 'Fa • Sib • Réb', lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [65, 70, 73], rhFingers: [1, 3, 4], tag: 'Pouce sur Fa' },
+              V:   { name: 'C',   frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ Touches Blanches',
+            title: 'Am (Transpose -4)',
+            subtitle: 'Am • C • Dm • E',
+            banner: '⚪ <strong>Touches Blanches (Transpose -4)</strong> : règle <strong>Transpose sur -4</strong> sur ton piano numérique pour accompagner toute la Live Session presque uniquement sur touches blanches !',
+            tip: '💡 En Mode Ultra-Zen, tu n’as plus que Am, Dm et E pendant 3m48 !',
+            chords: {
+              Im:  { name: 'Am', frNotes: 'Mi • La • Do',   lhName: 'La (A2)', bassMidi: 45, rhMidis: [64, 69, 72], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              III: { name: 'C',  frNotes: 'Mi • Sol • Do',  lhName: 'Do (C3)', bassMidi: 48, rhMidis: [64, 67, 72], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              IVm: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)', bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              V:   { name: 'E',  frNotes: 'Mi • Sol# • Si', lhName: 'Mi (E2)', bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: '1 touche noire' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'Fm — Accords de base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité exacte du Live en état fondamental</strong> : triades de 3 notes.',
+            tip: '💡 Zéro accord à 4 doigts.',
+            chords: {
+              Im:  { name: 'Fm',  frNotes: 'Fa • Lab • Do',  lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 68, 72], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              III: { name: 'Ab',  frNotes: 'Lab • Do • Mib', lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [68, 72, 75], rhFingers: [1, 2, 4], tag: 'Fondamental' },
+              IVm: { name: 'Bbm', frNotes: 'Sib • Réb • Fa', lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [70, 73, 77], rhFingers: [1, 2, 5], tag: 'Fondamental' },
+              V:   { name: 'C',   frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: '100% blanc' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro Live Cuivres (00:02 – 00:26)',
+            note: 'Pêches de cuivres franches sur les 4 tours d’intro',
+            lines: [
+              { t: 2.5,  segs: [ { slot: 'Im', text: "C'est in" }, { slot: 'III', text: 'compa' }, { slot: 'IVm', text: 'ti-' }, { slot: 'V', text: 'ible !  [Cuivres]' } ] },
+              { t: 8.2,  segs: [ { slot: 'Im', text: "C'est in" }, { slot: 'III', text: 'compa' }, { slot: 'IVm', text: 'ti-' }, { slot: 'V', text: 'ible !  [Cuivres]' } ] },
+              { t: 13.8, segs: [ { slot: 'Im', text: "C'est in" }, { slot: 'III', text: 'compa' }, { slot: 'IVm', text: 'ti-' }, { slot: 'V', text: 'ible !  [Cuivres]' } ] },
+              { t: 19.2, segs: [ { slot: 'Im', text: "C'est in" }, { slot: 'III', text: 'compa' }, { slot: 'IVm', text: 'ti-' }, { slot: 'V', text: 'ible... ' }, { slot: 'Im', text: 'Donc bon débarras !' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1 & Pré-Refrain (00:27 – 00:48)',
+            note: '',
+            lines: [
+              { t: 27.0, segs: [ { slot: 'V', text: "Ça s'voit qu'c'est pas le bon pour " }, { slot: 'Im', text: 'toi — ' }, { slot: 'III', text: "On dirait qu't'es sa " }, { slot: 'IVm', text: 'mère, pas sa co' }, { slot: 'V', text: 'pine' } ] },
+              { t: 32.5, segs: [ { slot: 'Im', text: 'Tu lui décrocherais les étoiles — ' }, { slot: 'III', text: "Alors qu'il t'décroche " }, { slot: 'IVm', text: 'pas un sou' }, { slot: 'V', text: 'rire' } ] },
+              { t: 37.8, segs: [ { slot: 'Im', text: "C'est lui qui te fait du mal " }, { slot: 'III', text: '(du mal, du mal) — ' }, { slot: 'IVm', text: "Mais c'est toi qui t'ex" }, { slot: 'V', text: 'cuses' } ] },
+              { t: 43.2, segs: [ { slot: 'Im', text: "Tu penses qu'il changera pour " }, { slot: 'III', text: 'toi — ' }, { slot: 'IVm', text: 'Et tout le monde te dira ' }, { slot: 'V', text: "que c'est... (Stop)" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1 Live (00:48 – 01:10)',
+            note: 'Groove Kompa plein avec les cuivres',
+            lines: [
+              { t: 48.0, segs: [ { slot: 'Im', text: 'Incompatible — ' }, { slot: 'III', text: "Comme un facho et la sauce algé'" } ] },
+              { t: 53.2, segs: [ { slot: 'IVm', text: 'In' }, { slot: 'V', text: 'compa' }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: "Comme un Marseillais et l'PSG" } ] },
+              { t: 58.6, segs: [ { slot: 'IVm', text: 'Va lui dire : « Toi et ' }, { slot: 'V', text: "moi ça va pas l'" }, { slot: 'Im', text: 'faire » — ' }, { slot: 'III', text: "Non non ça va pas l'faire" } ] },
+              { t: 64.0, segs: [ { slot: 'IVm', text: 'In' }, { slot: 'V', text: 'compa' }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: "Qu'il aille se faire, mmm-hmm" } ] }
+            ]
+          },
+          {
+            title: 'Post-Refrain & Couplet 2 (01:10 – 01:32)',
+            note: '',
+            lines: [
+              { t: 70.2, segs: [ { slot: 'V', text: "C'est pas l'bon pour " }, { slot: 'Im', text: 'toi — ' }, { slot: 'III', text: 'Donc bon ' }, { slot: 'IVm', text: 'débarras' } ] },
+              { t: 75.5, segs: [ { slot: 'V', text: 'Ne gâche pas ton ' }, { slot: 'Im', text: 'prime — ' }, { slot: 'III', text: 'Pour un ' }, { slot: 'IVm', text: 'mec comme ça' } ] },
+              { t: 80.8, segs: [ { slot: 'V', text: "Il met jamais d'photos avec " }, { slot: 'Im', text: 'toi — ' }, { slot: 'III', text: "Y'a qu'des culs dans " }, { slot: 'IVm', text: 'ses abos In' }, { slot: 'V', text: 'sta' } ] },
+              { t: 86.2, segs: [ { slot: 'Im', text: "Tu veux marier quelqu'un qui " }, { slot: 'III', text: "t'aime pas — " }, { slot: 'IVm', text: 'Et tout le monde te dira ' }, { slot: 'V', text: "que c'est..." } ] }
+            ]
+          },
+          {
+            title: 'Pont Chœurs Gospel (01:32 – 01:53)',
+            note: 'Accords plaqués amples et tenus sous les chœurs !',
+            lines: [
+              { t: 92.0,  segs: [ { slot: 'Im', text: "C'est incompa" }, { slot: 'III', text: 'tible... ' }, { slot: 'IVm', text: '(Incompa' }, { slot: 'V', text: 'tible...)' } ] },
+              { t: 97.3,  segs: [ { slot: 'Im', text: "C'est incompa" }, { slot: 'III', text: 'tible... ' }, { slot: 'IVm', text: '(Incompa' }, { slot: 'V', text: 'tible...)' } ] },
+              { t: 102.7, segs: [ { slot: 'Im', text: "C'est incompa" }, { slot: 'III', text: 'tible... ' }, { slot: 'IVm', text: '(Incompa' }, { slot: 'V', text: 'tible...)' } ] },
+              { t: 108.0, segs: [ { slot: 'Im', text: '(Ad-libs Gospel)  • • ' }, { slot: 'III', text: '• •   ' }, { slot: 'IVm', text: "Qu'il aille se " }, { slot: 'V', text: 'faire ! (Relance)' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2 & Grand Solo Kompa (01:53 – 02:37)',
+            note: 'À 02:13 ("Ismaaa !"), 4 tours de fête instrumentale sur la même boucle',
+            lines: [
+              { t: 113.5, segs: [ { slot: 'Im', text: "C'est incompatible — " }, { slot: 'III', text: "Comme un facho et la sauce algé'" } ] },
+              { t: 118.8, segs: [ { slot: 'IVm', text: 'In' }, { slot: 'V', text: 'compa' }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: "Comme un Marseillais et l'PSG" } ] },
+              { t: 124.2, segs: [ { slot: 'IVm', text: 'Va lui dire : « Toi et ' }, { slot: 'V', text: "moi ça va pas l'" }, { slot: 'Im', text: 'faire » — ' }, { slot: 'III', text: "Non non ça va pas l'faire" } ] },
+              { t: 129.5, segs: [ { slot: 'IVm', text: 'In' }, { slot: 'V', text: 'compa' }, { slot: 'Im', text: 'tible — ' }, { slot: 'III', text: 'Ismaaaaa !' } ] },
+              { t: 134.8, segs: [ { slot: 'Im', text: '[Grand Solo Kompa Clavier & Cuivres x4 tours]  ' }, { slot: 'III', text: '• •   ' }, { slot: 'IVm', text: '• •   ' }, { slot: 'V', text: '• •' } ] },
+              { t: 154.8, segs: [ { slot: 'IVm', text: 'Et tout le monde te dira ' }, { slot: 'V', text: "que c'est..." } ] }
+            ]
+          },
+          {
+            title: 'Refrain Cuivres, Pont "Pa-la-la" & Final Gospel (02:37 – 03:45)',
+            note: 'Apothéose Live — toujours les 4 mêmes accords jusqu’au bout !',
+            lines: [
+              { t: 157.2, segs: [ { slot: 'Im', text: "C'est in" }, { slot: 'III', text: 'compa' }, { slot: 'IVm', text: 'ti-' }, { slot: 'V', text: 'ible !  (x4 avec réponses cuivres)' } ] },
+              { t: 177.0, segs: [ { slot: 'IVm', text: "Qu'il aille se " }, { slot: 'V', text: 'faire !' } ] },
+              { t: 179.5, segs: [ { slot: 'Im', text: 'Pa-la-la-la-la, ' }, { slot: 'III', text: 'pa-la-pa-pa !  ' }, { slot: 'IVm', text: '(Chanté avec les cuivres ' }, { slot: 'V', text: 'x4 tours)' } ] },
+              { t: 200.5, segs: [ { slot: 'Im', text: "C'est incompa" }, { slot: 'III', text: 'tible ! ' }, { slot: 'IVm', text: '(Incompa' }, { slot: 'V', text: 'tible !)  [Chœurs Gospel x4]' } ] },
+              { t: 220.5, segs: [ { slot: 'IVm', text: "Qu'il aille se " }, { slot: 'V', text: 'faire... ' }, { slot: 'Im', text: 'mmm-hmm !  [Impact Final Fm]' } ] }
+            ]
+          }
+        ]
+      }
+    };
+
+    const SONG_ORDER = ['iliona', 'vacra', 'tiakola', 'inkompatible', 'inkompatible_live'];
+    let currentSongId = 'tiakola';
+    let currentMode = 'close';
+    let ultraSimple = false;
+    let fontSizePx = 15;
+    let autoScrollTimer = null;
+    let scrollSpeedIdx = 2;
+    const SCROLL_SPEEDS = [0.5, 0.75, 1.0, 1.25, 1.5];
+    let grooveTimer = null;
+    let grooveTick = 0;
+
+    // Web Audio Warm Piano
+    let audioCtx = null;
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playPianoNote(midi, delaySec = 0, durationSec = 1.4, velocity = 0.13) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const t0 = ctx.currentTime + delaySec;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const osc3 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      const g3 = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      const master = ctx.createGain();
+
+      osc1.type = 'triangle';
+      osc2.type = 'sine';
+      osc3.type = 'sine';
+
+      osc1.frequency.setValueAtTime(freq, t0);
+      osc2.frequency.setValueAtTime(freq * 2, t0);
+      osc3.frequency.setValueAtTime(freq * 3, t0);
+
+      g2.gain.setValueAtTime(0.32, t0);
+      g3.gain.setValueAtTime(0.11, t0);
+      g3.gain.exponentialRampToValueAtTime(0.004, t0 + 0.35);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(5800, freq * 5.5), t0);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(280, freq * 1.7), t0 + durationSec);
+
+      master.gain.setValueAtTime(0.0001, t0);
+      master.gain.linearRampToValueAtTime(velocity, t0 + 0.008);
+      master.gain.exponentialRampToValueAtTime(velocity * 0.45, t0 + 0.2);
+      master.gain.exponentialRampToValueAtTime(0.0008, t0 + durationSec);
+
+      osc1.connect(filter);
+      osc2.connect(g2); g2.connect(filter);
+      osc3.connect(g3); g3.connect(filter);
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      osc1.start(t0); osc2.start(t0); osc3.start(t0);
+      const stopAt = t0 + durationSec + 0.05;
+      osc1.stop(stopAt); osc2.stop(stopAt); osc3.stop(stopAt);
+    }
+
+    function resolveSlot(song, slot) {
+      if (!slot) return null;
+      if (ultraSimple && song.ultraMerge && song.ultraMerge[slot]) {
+        return song.ultraMerge[slot];
+      }
+      return slot;
+    }
+
+    function playPianoChordSlot(slot, showPopup = false) {
+      const song = SONGS[currentSongId];
+      const effSlot = resolveSlot(song, slot);
+      const chord = song.modes[currentMode].chords[effSlot];
+      if (!chord) return;
+
+      playPianoNote(chord.bassMidi, 0, 1.5, 0.16);
+      chord.rhMidis.forEach((m, idx) => playPianoNote(m, 0.014 * idx, 1.45, 0.12));
+
+      if (showPopup) {
+        const toast = document.getElementById('chordToast');
+        document.getElementById('toastTitle').textContent = chord.name + ' — MD : ' + chord.frNotes;
+        document.getElementById('toastDiagram').innerHTML = buildPianoSVG(chord);
+        document.getElementById('toastNotes').textContent = 'Main Gauche (1 doigt) : ' + chord.lhName;
+        toast.classList.remove('hidden');
+      }
+    }
+
+    // SVG Piano Keyboard C4 (60) to G5 (79) -> 12 white keys
+    const WHITE_KEYS = [
+      { midi: 60, label: 'Do' }, { midi: 62, label: 'Ré' }, { midi: 64, label: 'Mi' },
+      { midi: 65, label: 'Fa' }, { midi: 67, label: 'Sol' }, { midi: 69, label: 'La' },
+      { midi: 71, label: 'Si' }, { midi: 72, label: 'Do' }, { midi: 74, label: 'Ré' },
+      { midi: 76, label: 'Mi' }, { midi: 77, label: 'Fa' }, { midi: 79, label: 'Sol' }
+    ];
+    const BLACK_KEYS = [
+      { midi: 61, afterWhite: 0 }, { midi: 63, afterWhite: 1 },
+      { midi: 66, afterWhite: 3 }, { midi: 68, afterWhite: 4 }, { midi: 70, afterWhite: 5 },
+      { midi: 73, afterWhite: 7 }, { midi: 75, afterWhite: 8 }, { midi: 78, afterWhite: 10 }
+    ];
+
+    function buildPianoSVG(chord) {
+      const pad = 4, wW = 23, wH = 96, bW = 15, bH = 58;
+      const totalW = pad * 2 + WHITE_KEYS.length * wW;
+      const totalH = wH + 8;
+
+      const fingerByMidi = {};
+      chord.rhMidis.forEach((m, i) => { fingerByMidi[m] = chord.rhFingers[i]; });
+
+      let svg = `<svg viewBox="0 0 ${totalW} ${totalH}" class="w-full h-auto select-none" role="img" aria-label="Clavier ${chord.name}">`;
+      WHITE_KEYS.forEach((wk, i) => {
+        const x = pad + i * wW, y = 4;
+        const isPressed = fingerByMidi[wk.midi] !== undefined;
+        const fill = isPressed ? 'var(--primary)' : '#f8fafc';
+        const textFill = isPressed ? 'var(--primary-foreground)' : '#475569';
+        svg += `<rect x="${x + 0.5}" y="${y}" width="${wW - 1}" height="${wH}" rx="3" fill="${fill}" stroke="#334155" stroke-width="1.1" />`;
+        if (isPressed) {
+          svg += `<text x="${x + wW / 2}" y="${y + wH - 22}" font-size="13" font-weight="bold" text-anchor="middle" fill="${textFill}">${fingerByMidi[wk.midi]}</text>`;
+          svg += `<text x="${x + wW / 2}" y="${y + wH - 7}" font-size="12" font-weight="600" text-anchor="middle" fill="${textFill}">${wk.label}</text>`;
+        } else if (wk.midi === 60 || wk.midi === 72 || wk.midi === 65) {
+          svg += `<text x="${x + wW / 2}" y="${y + wH - 8}" font-size="12" text-anchor="middle" fill="#94a3b8">${wk.label}</text>`;
+        }
+      });
+
+      BLACK_KEYS.forEach(bk => {
+        const x = pad + (bk.afterWhite + 1) * wW - bW / 2, y = 4;
+        const isPressed = fingerByMidi[bk.midi] !== undefined;
+        const fill = isPressed ? 'var(--primary)' : '#1e293b';
+        svg += `<rect x="${x}" y="${y}" width="${bW}" height="${bH}" rx="2.5" fill="${fill}" stroke="#0f172a" stroke-width="1.2" />`;
+        if (isPressed) {
+          svg += `<text x="${x + bW / 2}" y="${y + bH - 10}" font-size="12" font-weight="bold" text-anchor="middle" fill="var(--primary-foreground)">${fingerByMidi[bk.midi]}</text>`;
+        }
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderSongTabs() {
+      const el = document.getElementById('songTabs');
+      el.innerHTML = SONG_ORDER.map((id, index) => {
+        const s = SONGS[id];
+        const active = id === currentSongId;
+        const cls = active
+          ? 'border-[var(--primary)] bg-[var(--secondary)] ring-1 ring-[var(--primary)]'
+          : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]';
+        return `
+          <button onclick="selectSong('${id}')" class="shrink-0 w-48 sm:w-auto text-left p-2.5 rounded-xl border transition-all ${cls}">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-bold text-[var(--primary)]">#${index + 1}</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(s.bpmDisplay)}</span>
+            </div>
+            <div class="text-sm font-bold truncate mt-0.5">${escapeHtml(s.shortTitle)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(s.artist)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHeaderAndModes() {
+      const song = SONGS[currentSongId];
+      document.getElementById('songMetaBadge').textContent = song.styleBadge;
+      document.getElementById('songTitle').textContent = song.shortTitle + ' — ' + song.artist;
+      document.getElementById('songSubtitle').innerHTML =
+        `Tonalité du MP3 : <span class="font-mono text-[var(--foreground)]">${escapeHtml(song.originalKey)}</span>`;
+      document.getElementById('ultraSimpleLabel').textContent = song.ultraLabel;
+
+      const modeOrder = ['close', 'white', 'root'];
+      document.getElementById('modeButtons').innerHTML = modeOrder.map(mId => {
+        const m = song.modes[mId];
+        const active = mId === currentMode;
+        const cls = active
+          ? 'border-[var(--primary)] bg-[var(--secondary)] ring-1 ring-[var(--primary)]'
+          : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]';
+        return `
+          <button onclick="selectMode('${mId}')" class="text-left p-2.5 rounded-xl border transition-all ${cls}">
+            <div class="text-xs font-semibold text-[var(--primary)] truncate">${m.badge}</div>
+            <div class="text-sm font-bold mt-0.5">${escapeHtml(m.title)}</div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5 truncate">${escapeHtml(m.subtitle)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeMode = song.modes[currentMode];
+      document.getElementById('modeBanner').innerHTML = activeMode.banner;
+      document.getElementById('transitionTip').textContent = activeMode.tip;
+
+      document.getElementById('rhythmTitle').textContent = song.rhythm.title;
+      document.getElementById('rhythmDesc').textContent = song.rhythm.desc;
+      document.getElementById('rhythmTip').textContent = song.rhythm.tip;
+      document.getElementById('grooveBoxes').innerHTML = song.rhythm.steps.map(st => `
+        <div class="groove-step border border-[var(--border)] rounded-lg p-2.5 text-center transition-all">
+          <div class="text-xs font-mono opacity-75">${escapeHtml(st.top)}</div>
+          <div class="text-sm font-bold mt-0.5">${escapeHtml(st.main)}</div>
+          <div class="text-xs opacity-80 mt-0.5">${escapeHtml(st.sub)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderPianoDiagrams() {
+      const song = SONGS[currentSongId];
+      const mode = song.modes[currentMode];
+      const slots = ultraSimple ? song.ultraSlotOrder : song.slotOrder;
+      const grid = document.getElementById('pianoGrid');
+
+      grid.innerHTML = slots.map(slot => {
+        const ch = mode.chords[slot];
+        return `
+          <button onclick="playPianoChordSlot('${slot}', false)" class="border border-[var(--border)] rounded-xl p-3 bg-[var(--background)] hover:border-[var(--primary)] transition-all text-left flex flex-col justify-between space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg font-bold font-mono text-[var(--primary)]">${escapeHtml(ch.name)}</span>
+                <span class="text-xs font-semibold">${escapeHtml(ch.frNotes)}</span>
+              </div>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(ch.tag)}</span>
+            </div>
+            <div class="w-full">${buildPianoSVG(ch)}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 w-full text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+              <span>🤚 MG (1 doigt) : <strong class="text-[var(--foreground)]">${escapeHtml(ch.lhName)}</strong></span>
+              <span>🔊 Écouter</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTab() {
+      const song = SONGS[currentSongId];
+      const mode = song.modes[currentMode];
+      const container = document.getElementById('tabContainer');
+      let lineGlobalIdx = 0;
+
+      container.innerHTML = song.sections.map(sec => {
+        const linesHtml = sec.lines.map(line => {
+          const idx = lineGlobalIdx++;
+          let prevResolved = null;
+
+          const chunks = line.segs.map(seg => {
+            const rawSlot = seg.slot;
+            let showChord = false;
+            let resolved = null;
+            let chordName = '';
+
+            if (rawSlot) {
+              resolved = resolveSlot(song, rawSlot);
+              if (ultraSimple && rawSlot !== resolved && prevResolved === resolved) {
+                showChord = false;
+              } else {
+                showChord = true;
+                chordName = mode.chords[resolved].name;
+                prevResolved = resolved;
+              }
+            }
+
+            const safeText = escapeHtml(seg.text);
+            if (showChord) {
+              return `<span class="inline-flex flex-col align-bottom mr-0.5"><span onclick="playPianoChordSlot('${resolved}', true)" class="chord-token font-mono font-bold text-[var(--primary)] leading-tight pb-0.5" title="Cliquer pour voir et écouter ${chordName}">${escapeHtml(chordName)}</span><span class="whitespace-pre-wrap leading-snug">${safeText || ' '}</span></span>`;
+            }
+            return `<span class="inline-flex flex-col align-bottom"><span class="leading-tight pb-0.5 select-none">&nbsp;</span><span class="whitespace-pre-wrap leading-snug">${safeText}</span></span>`;
+          }).join('');
+
+          const min = Math.floor(line.t / 60);
+          const secRem = Math.floor(line.t % 60).toString().padStart(2, '0');
+
+          return `
+            <div class="lyric-block pl-3 py-1.5 rounded-r-lg border-l-2 border-transparent" data-time="${line.t}" id="lyric-line-${idx}" style="font-size: ${fontSizePx}px;">
+              <div class="flex items-end gap-2.5">
+                <button onclick="seekAudio(${line.t})" class="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--primary)] shrink-0 pb-0.5" title="Aller à ${min}:${secRem}">${min}:${secRem}</button>
+                <div class="flex flex-wrap items-end leading-normal">${chunks}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 pb-1 border-b border-[var(--card-border)]">
+              <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--primary)]">[${escapeHtml(sec.title)}]</h3>
+              ${sec.note ? `<span class="text-xs text-[var(--muted-foreground)] italic">${escapeHtml(sec.note)}</span>` : ''}
+            </div>
+            <div class="space-y-1">${linesHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stopPianoGroove() {
+      if (grooveTimer) {
+        clearInterval(grooveTimer);
+        grooveTimer = null;
+      }
+      document.querySelectorAll('#grooveBoxes .groove-step').forEach(b => b.classList.remove('active-beat'));
+      document.getElementById('btnGroove').textContent = "▶ Écouter l'accompagnement Piano";
+    }
+
+    function togglePianoGroove() {
+      if (grooveTimer) {
+        stopPianoGroove();
+        return;
+      }
+      const song = SONGS[currentSongId];
+      const btn = document.getElementById('btnGroove');
+      btn.textContent = '⏹ Stopper la démo Piano';
+      grooveTick = 0;
+
+      const isEighth = song.rhythm.patternType === 'kompa_2beat';
+      const stepMs = isEighth ? (60 / song.bpm / 2) * 1000 : (60 / song.bpm) * 1000;
+
+      const stepFn = () => {
+        const boxes = document.querySelectorAll('#grooveBoxes .groove-step');
+        const sub = grooveTick % 4;
+        const chordIdx = Math.floor(grooveTick / 4) % song.rhythm.demoLoop.length;
+        const slot = resolveSlot(song, song.rhythm.demoLoop[chordIdx]);
+        const ch = song.modes[currentMode].chords[slot];
+
+        boxes.forEach((b, i) => b.classList.toggle('active-beat', i === sub));
+
+        if (song.rhythm.patternType === 'pop_quarters') {
+          if (sub === 0) {
+            playPianoNote(ch.bassMidi, 0, 2.0, 0.16);
+            ch.rhMidis.forEach(m => playPianoNote(m, 0, 0.65, 0.12));
+          } else {
+            ch.rhMidis.forEach(m => playPianoNote(m, 0, 0.55, 0.08));
+          }
+        } else if (song.rhythm.patternType === 'rnb_chill') {
+          if (sub === 0) {
+            playPianoNote(ch.bassMidi, 0, 2.0, 0.16);
+            ch.rhMidis.forEach((m, idx) => playPianoNote(m, idx * 0.018, 1.4, 0.115));
+          } else if (sub === 2) {
+            ch.rhMidis.forEach(m => playPianoNote(m, 0, 0.9, 0.07));
+          }
+        } else {
+          if (sub === 0) {
+            playPianoNote(ch.bassMidi, 0, 1.1, 0.16);
+            ch.rhMidis.forEach(m => playPianoNote(m, 0, 0.7, 0.115));
+          } else if (sub === 2) {
+            ch.rhMidis.forEach(m => playPianoNote(m, 0, 0.5, 0.085));
+          } else if (sub === 3) {
+            playPianoNote(ch.bassMidi + 12, 0, 0.35, 0.06);
+          }
+        }
+        grooveTick++;
+      };
+
+      stepFn();
+      grooveTimer = setInterval(stepFn, stepMs);
+    }
+
+    const audioEl = document.getElementById('songAudio');
+    audioEl.controls = true;
+    const localAudioUrls = {};
+    const localAudioNames = {};
+    const isHostedWeb = location.protocol.startsWith('http') && location.hostname.endsWith('github.io');
+
+    function loadSongAudio() {
+      const song = SONGS[currentSongId];
+      audioEl.pause();
+      const fileInput = document.getElementById('fileInput');
+      if (fileInput) fileInput.value = '';
+
+      if (localAudioUrls[currentSongId]) {
+        audioEl.src = localAudioUrls[currentSongId];
+        audioEl.classList.remove('hidden');
+        document.getElementById('uploadFallbackLabel').classList.remove('hidden');
+        document.getElementById('syncStatus').textContent = 'MP3 prêt : ' + localAudioNames[currentSongId];
+        return;
+      }
+
+      if (isHostedWeb) {
+        audioEl.removeAttribute('src');
+        audioEl.classList.add('hidden');
+        document.getElementById('uploadFallbackLabel').classList.remove('hidden');
+        document.getElementById('syncStatus').textContent = 'Optionnel : charge ton MP3 local pour activer le karaoké synchronisé.';
+        return;
+      }
+
+      document.getElementById('uploadFallbackLabel').classList.remove('hidden');
+      audioEl.classList.remove('hidden');
+      audioEl.src = song.mp3;
+      document.getElementById('syncStatus').textContent = 'Lance la lecture : les paroles défilent automatiquement !';
+    }
+
+    audioEl.addEventListener('error', () => {
+      audioEl.classList.add('hidden');
+      document.getElementById('syncStatus').textContent = 'Optionnel : charge ton MP3 local pour activer le suivi karaoké.';
+    });
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (!localAudioUrls[currentSongId] && !isHostedWeb) {
+        document.getElementById('uploadFallbackLabel').classList.add('hidden');
+      }
+    });
+
+    function loadLocalAudio(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      localAudioUrls[currentSongId] = objUrl;
+      localAudioNames[currentSongId] = file.name;
+      audioEl.src = objUrl;
+      audioEl.classList.remove('hidden');
+      audioEl.play();
+      document.getElementById('syncStatus').textContent = 'Lecture synchronisée : ' + file.name;
+    }
+
+    function seekAudio(sec) {
+      if (!audioEl.classList.contains('hidden') && audioEl.readyState >= 1) {
+        audioEl.currentTime = sec;
+        audioEl.play();
+      }
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      const t = audioEl.currentTime;
+      const blocks = Array.from(document.querySelectorAll('.lyric-block'));
+      let activeIdx = -1;
+      for (let i = 0; i < blocks.length; i++) {
+        if (t + 0.25 >= parseFloat(blocks[i].dataset.time)) activeIdx = i;
+      }
+      blocks.forEach((b, i) => {
+        const isAct = i === activeIdx;
+        if (isAct && !b.classList.contains('active-line')) {
+          b.classList.add('active-line');
+          b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (!isAct) {
+          b.classList.remove('active-line');
+        }
+      });
+    });
+
+    function selectSong(songId) {
+      stopPianoGroove();
+      document.getElementById('chordToast').classList.add('hidden');
+      currentSongId = songId;
+      renderSongTabs();
+      renderHeaderAndModes();
+      renderPianoDiagrams();
+      renderTab();
+      loadSongAudio();
+    }
+
+    function selectMode(modeId) {
+      currentMode = modeId;
+      renderHeaderAndModes();
+      renderPianoDiagrams();
+      renderTab();
+    }
+
+    function setUltraSimple(val) {
+      ultraSimple = val;
+      renderPianoDiagrams();
+      renderTab();
+    }
+
+    function changeFontSize(delta) {
+      fontSizePx = Math.max(12, Math.min(24, fontSizePx + delta));
+      renderTab();
+    }
+
+    function toggleAutoScroll() {
+      if (autoScrollTimer) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
+        document.getElementById('scrollIcon').textContent = '▶';
+        document.getElementById('scrollLabel').textContent = 'Auto-Scroll';
+      } else {
+        document.getElementById('scrollIcon').textContent = '⏸';
+        document.getElementById('scrollLabel').textContent = 'Pause';
+        autoScrollTimer = setInterval(() => {
+          window.scrollBy(0, SCROLL_SPEEDS[scrollSpeedIdx]);
+        }, 55);
+      }
+    }
+
+    function changeScrollSpeed(delta) {
+      scrollSpeedIdx = Math.max(0, Math.min(SCROLL_SPEEDS.length - 1, scrollSpeedIdx + delta));
+      document.getElementById('speedReadout').textContent = SCROLL_SPEEDS[scrollSpeedIdx].toFixed(2).replace(/\.00$/, '.0').replace(/0$/, '') + 'x';
+    }
+
+    // Initialize
+    selectSong('tiakola');
+  
+
+    // Tablet Extras: Theme Switcher & Screen Wake Lock (keeps tablet awake on piano stand!)
+    function toggleTabletTheme() {
+      const isLight = document.documentElement.classList.toggle('light-theme');
+      const btn = document.getElementById('btnTheme');
+      if (btn) btn.textContent = isLight ? '🌙 Mode Nuit' : '☀️ Mode Jour';
+    }
+
+    let wakeLockSentinel = null;
+    async function toggleWakeLock() {
+      const btn = document.getElementById('btnWake');
+      if (!('wakeLock' in navigator)) {
+        if (btn) btn.textContent = '🔆 Règle la veille tablette';
+        return;
+      }
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+          if (btn) btn.textContent = '🔆 Garder écran allumé';
+        } else {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          if (btn) btn.textContent = '✅ Écran maintenu allumé';
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+            if (btn) btn.textContent = '🔆 Garder écran allumé';
+          });
+        }
+      } catch (e) {
+        if (btn) btn.textContent = '🔆 Anti-veille indisponible';
+      }
+    }
+
+  </script>
+</body>
+</html>
