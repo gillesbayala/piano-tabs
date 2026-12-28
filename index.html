@@ -220,7 +220,7 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-          🎹 Ton Pupitre Piano (8 Titres • 100% Hors-Ligne • Max 3 doigts)
+          🎹 Ton Pupitre Piano (10 Titres • 100% Hors-Ligne • Max 3 doigts)
         </span>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="btnWake" onclick="toggleWakeLock()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">
@@ -231,7 +231,7 @@
           </button>
         </div>
       </div>
-      <div id="songTabs" class="flex overflow-x-auto sm:grid sm:grid-cols-2 md:grid-cols-4 gap-2 pb-1 sm:pb-0"></div>
+      <div id="songTabs" class="flex overflow-x-auto sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-2 pb-1 sm:pb-0"></div>
     </div>
 
     <!-- Active Song Header & Mode Controls -->
@@ -1551,6 +1551,326 @@
             ]
           }
         ]
+      },
+
+      merci: {
+        id: 'merci',
+        shortTitle: 'MERCI',
+        artist: 'Abou Tall',
+        styleBadge: 'R&B / Soul Française • 91 BPM',
+        bpmDisplay: '91 BPM',
+        originalKey: 'Eb (Mib Majeur, puis Mi Majeur +1 à 02:49)',
+        bpm: 91,
+        mp3: './merci.mp3',
+        ultraLabel: 'Mode Ultra-Zen (4 accords : Eb, Cm, Fm, Bb — retire Gm et Ab)',
+        rhythm: {
+          title: 'Accompagnement Ballade R&B Soul de "MERCI" (91 BPM)',
+          desc: 'Posé et chaleureux : plaque Basse MG + Accord MD tout en douceur sur le Temps 1 en égrenant légèrement les 3 notes, puis relance MD sur le Temps 3.',
+          steps: [
+            { top: 'Temps 1', main: 'MG + MD', sub: 'Plaqué doux' },
+            { top: 'Temps 2', main: '(Laisser sonner)', sub: 'Tenir la pédale' },
+            { top: 'Temps 3', main: 'MD légère', sub: 'Rebond soul' },
+            { top: 'Temps 4', main: '(Respiration)', sub: 'Préparer accord' }
+          ],
+          tip: '💡 Astuce royale : en mode "Touches Blanches (Transpose +3)", les 6 accords deviennent C • Am • Dm • G • F • Em — ZÉRO touche noire ! Et quand le MP3 monte d’un demi-ton à 02:49 pour le dernier refrain, passe simplement Transpose à +4 !',
+          demoLoop: ['I', 'VIm', 'IIm', 'V'],
+          patternType: 'rnb_chill'
+        },
+        ultraMerge: { IIIm: 'I', IV: 'IIm', IV_mod: 'IIm_mod' },
+        slotOrder: ['I', 'VIm', 'IIm', 'V', 'IV', 'IIIm'],
+        ultraSlotOrder: ['I', 'VIm', 'IIm', 'V'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'Mib Majeur — Main Fixe',
+            subtitle: 'Eb • Cm • Fm • Bb • Ab • Gm',
+            banner: '🎹 <strong>Tonalité exacte du MP3 + Main Fixe</strong> : ta main droite reste posée entre Do4 et Sib4 sans jamais sauter (et les accords modulés +1 demi-ton de 02:49 sont inclus automatiquement dans la grille !).',
+            tip: '💡 Entre Eb (Mib-Sol-Sib), Cm (Do-Mib-Sol) et Ab (Do-Mib-Lab), tu gardes toujours 2 doigts déjà posés au même endroit !',
+            chords: {
+              I:       { name: 'Eb',  frNotes: 'Mib • Sol • Sib',  lhName: 'Mib (Eb2)', bassMidi: 39, rhMidis: [63, 67, 70], rhFingers: [1, 3, 5], tag: '3 doigts' },
+              VIm:     { name: 'Cm',  frNotes: 'Do • Mib • Sol',   lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 63, 67], rhFingers: [1, 2, 5], tag: 'Mib-Sol communs' },
+              IIm:     { name: 'Fm',  frNotes: 'Do • Fa • Lab',    lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [60, 65, 68], rhFingers: [1, 3, 5], tag: 'Pouce reste sur Do' },
+              V:       { name: 'Bb',  frNotes: 'Ré • Fa • Sib',    lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [62, 65, 70], rhFingers: [1, 2, 5], tag: 'Fa reste en place' },
+              IV:      { name: 'Ab',  frNotes: 'Do • Mib • Lab',   lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [60, 63, 68], rhFingers: [1, 2, 5], tag: '1 doigt vs Cm' },
+              IIIm:    { name: 'Gm',  frNotes: 'Ré • Sol • Sib',   lhName: 'Sol (G2)',  bassMidi: 43, rhMidis: [62, 67, 70], rhFingers: [1, 3, 5], tag: '1 doigt vs Eb' },
+              I_mod:   { name: 'E',   frNotes: 'Mi • Sol# • Si',   lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Final +1 (02:49)' },
+              VIm_mod: { name: 'C#m', frNotes: 'Do# • Mi • Sol#',  lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 64, 68], rhFingers: [1, 2, 5], tag: 'Final +1 (02:49)' },
+              IIm_mod: { name: 'F#m', frNotes: 'Do# • Fa# • La',   lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [61, 66, 69], rhFingers: [1, 3, 5], tag: 'Final +1 (02:49)' },
+              V_mod:   { name: 'B',   frNotes: 'Ré# • Fa# • Si',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [63, 66, 71], rhFingers: [1, 2, 5], tag: 'Final +1 (02:49)' },
+              IV_mod:  { name: 'A',   frNotes: 'Do# • Mi • La',    lhName: 'La (A2)',   bassMidi: 45, rhMidis: [61, 64, 69], rhFingers: [1, 2, 5], tag: 'Final +1 (02:49)' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ 100% Touches Blanches (+3)',
+            title: 'Do Majeur (Transpose +3)',
+            subtitle: 'C • Am • Dm • G • F • Em',
+            banner: '⚪ <strong>ZÉRO touche noire sur toute la chanson !</strong> Règle ton piano numérique sur <strong>Transpose +3</strong> (puis <strong>+4</strong> à partir de 02:49 si tu suis la montée finale du MP3).',
+            tip: '💡 La boucle R&B devient tout simplement C → Am → Dm → G : 100% touches blanches, 3 doigts, ultra fluide !',
+            chords: {
+              I:       { name: 'C',  frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              VIm:     { name: 'Am', frNotes: 'Do • Mi • La',   lhName: 'La (A2)',  bassMidi: 45, rhMidis: [60, 64, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              IIm:     { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              V:       { name: 'G',  frNotes: 'Ré • Sol • Si',  lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IV:      { name: 'F',  frNotes: 'Do • Fa • La',   lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [60, 65, 69], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIIm:    { name: 'Em', frNotes: 'Mi • Sol • Si',  lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              I_mod:   { name: 'C',  frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: 'Transpose +4 sur MP3' },
+              VIm_mod: { name: 'Am', frNotes: 'Do • Mi • La',   lhName: 'La (A2)',  bassMidi: 45, rhMidis: [60, 64, 69], rhFingers: [1, 2, 5], tag: 'Transpose +4 sur MP3' },
+              IIm_mod: { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: 'Transpose +4 sur MP3' },
+              V_mod:   { name: 'G',  frNotes: 'Ré • Sol • Si',  lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: 'Transpose +4 sur MP3' },
+              IV_mod:  { name: 'F',  frNotes: 'Do • Fa • La',   lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [60, 65, 69], rhFingers: [1, 3, 5], tag: 'Transpose +4 sur MP3' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'Mib Majeur — Base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en état fondamental</strong> : triades de 3 notes (empreinte 1-3-5 sur presque tous les accords).',
+            tip: '💡 Chaque accord n’utilise que 3 doigts à la main droite.',
+            chords: {
+              I:       { name: 'Eb',  frNotes: 'Mib • Sol • Sib',  lhName: 'Mib (Eb2)', bassMidi: 39, rhMidis: [63, 67, 70], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              VIm:     { name: 'Cm',  frNotes: 'Do • Mib • Sol',   lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 63, 67], rhFingers: [1, 2, 5], tag: 'Fondamental' },
+              IIm:     { name: 'Fm',  frNotes: 'Fa • Lab • Do',    lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 68, 72], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              V:       { name: 'Bb',  frNotes: 'Sib • Ré • Fa',    lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [70, 74, 77], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              IV:      { name: 'Ab',  frNotes: 'Lab • Do • Mib',   lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [68, 72, 75], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              IIIm:    { name: 'Gm',  frNotes: 'Sol • Sib • Ré',   lhName: 'Sol (G2)',  bassMidi: 43, rhMidis: [67, 70, 74], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              I_mod:   { name: 'E',   frNotes: 'Mi • Sol# • Si',   lhName: 'Mi (E2)',   bassMidi: 40, rhMidis: [64, 68, 71], rhFingers: [1, 3, 5], tag: 'Final +1 (02:49)' },
+              VIm_mod: { name: 'C#m', frNotes: 'Do# • Mi • Sol#',  lhName: 'Do# (C#3)', bassMidi: 49, rhMidis: [61, 64, 68], rhFingers: [1, 2, 4], tag: 'Final +1 (02:49)' },
+              IIm_mod: { name: 'F#m', frNotes: 'Fa# • La • Do#',   lhName: 'Fa# (F#2)', bassMidi: 42, rhMidis: [66, 69, 73], rhFingers: [1, 2, 4], tag: 'Final +1 (02:49)' },
+              V_mod:   { name: 'B',   frNotes: 'Si • Ré# • Fa#',   lhName: 'Si (B2)',   bassMidi: 47, rhMidis: [71, 75, 78], rhFingers: [1, 3, 5], tag: 'Final +1 (02:49)' },
+              IV_mod:  { name: 'A',   frNotes: 'La • Do# • Mi',    lhName: 'La (A2)',   bassMidi: 45, rhMidis: [69, 73, 76], rhFingers: [1, 3, 5], tag: 'Final +1 (02:49)' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro & Couplet 1A (00:00 – 00:35)',
+            note: 'Progression Soul fluide : Eb → Cm → Fm → Bb, puis réponse Fm → Bb → Eb',
+            lines: [
+              { t: 0.0,  segs: [ { slot: 'IV', text: '[Intro guitare & piano doux]  • •   ' }, { slot: 'V', text: '• •' } ] },
+              { t: 4.0,  segs: [ { slot: 'I', text: "Si tu m'demandes comment je vais, " }, { slot: 'VIm', text: "j'ai connu meilleur, connu pire... " }, { slot: 'IIm', text: 'Si tu savais ' }, { slot: 'V', text: '(oh, la-la-la-la)' } ] },
+              { t: 11.9, segs: [ { slot: 'IIm', text: "Avec toi, j'ai toujours été vrai, " }, { slot: 'V', text: 'même si ça veut pas dire ' }, { slot: 'I', text: "que j'étais parfait (oh, la-la-la-la)" } ] },
+              { t: 19.8, segs: [ { slot: 'IIm', text: "Au-delà de l'oseille et du temps, " }, { slot: 'IIIm', text: "j'ai donné beaucoup trop " }, { slot: 'IV', text: 'de mon énergie (oh-oh)' } ] },
+              { t: 27.7, segs: [ { slot: 'IIm', text: "Hier, tu es partie, aujourd'hui, " }, { slot: 'V', text: "c'est moi " }, { slot: 'I', text: 'qui te dis merci' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1B (00:35 – 01:06)',
+            note: 'Même boucle chaleureuse à 3 doigts',
+            lines: [
+              { t: 35.6, segs: [ { slot: 'I', text: "Tu m'avais l'air si sincère " }, { slot: 'VIm', text: "quand tu parlais d'avenir " }, { slot: 'IIm', text: 'et de mariage ' }, { slot: 'V', text: '(oh, la-la-la-la)' } ] },
+              { t: 43.5, segs: [ { slot: 'IIm', text: "Mais c'était juste avant que je capte " }, { slot: 'V', text: 'que tu avais pris ' }, { slot: 'I', text: 'un mauvais virage (oh, la-la-la-la)' } ] },
+              { t: 51.4, segs: [ { slot: 'IIm', text: 'Et sous les étoiles, ' }, { slot: 'IIIm', text: "mon bébé s'est perdue " }, { slot: 'IV', text: 'dans la nuit' } ] },
+              { t: 59.0, segs: [ { slot: 'IIm', text: "C'est toi qui es partie, " }, { slot: 'V', text: "mais c'est moi " }, { slot: 'I', text: 'qui te dis merci' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1 (01:06 – 01:41)',
+            note: 'Laisse bien résonner les accords sur chaque phrase chantée',
+            lines: [
+              { t: 66.5, segs: [ { slot: 'I', text: "Oui, j'ai eu mal, " }, { slot: 'VIm', text: "j'peux pas mentir un peu" } ] },
+              { t: 71.2, segs: [ { slot: 'IIm', text: "J'étais love de tout c'que j'ai cru voir " }, { slot: 'IV', text: 'dans tes ' }, { slot: 'V', text: 'yeux' } ] },
+              { t: 79.0, segs: [ { slot: 'I', text: "Ça m'a pris du time, " }, { slot: 'IIIm', text: "mais j'ai compris ton jeu" } ] },
+              { t: 86.5, segs: [ { slot: 'IIm', text: "T'aurais sûrement, oui sûrement " }, { slot: 'IV', text: 'préféré que je te déteste' } ] },
+              { t: 94.5, segs: [ { slot: 'IIm', text: 'Mais, ' }, { slot: 'V', text: 'je te dis ' }, { slot: 'I', text: 'merci' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2 (01:42 – 02:13)',
+            note: 'Retour au toucher feutré piano-voix',
+            lines: [
+              { t: 102.5, segs: [ { slot: 'I', text: "J'suis au stade où tout c'que je cherche " }, { slot: 'VIm', text: "n'a que deux syllabes : " }, { slot: 'IIm', text: '« La paix » ' }, { slot: 'V', text: '(oh, la-la-la-la)' } ] },
+              { t: 110.4, segs: [ { slot: 'IIm', text: 'Les dramas, les insultes ' }, { slot: 'V', text: 'et les larmes : ' }, { slot: 'I', text: 'oh, plus jamais (oh, la-la-la-la)' } ] },
+              { t: 118.3, segs: [ { slot: 'IIm', text: "Je n'ai plus l'envie de (ouais, ouais), " }, { slot: 'IIIm', text: "l'envie de " }, { slot: 'IV', text: 'te voir souffrir' } ] },
+              { t: 125.8, segs: [ { slot: 'IIm', text: 'Tôt ou tard, je sais que le temps te le rendra, ' }, { slot: 'V', text: 'la vie est ' }, { slot: 'I', text: 'ainsi' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2 (02:13 – 02:48)',
+            note: 'Dernier tour en Mib Majeur avant la montée finale !',
+            lines: [
+              { t: 133.5, segs: [ { slot: 'I', text: "Oui, j'ai eu mal, " }, { slot: 'VIm', text: "j'peux pas mentir un peu (je peux mentir un peu)" } ] },
+              { t: 138.0, segs: [ { slot: 'IIm', text: "J'étais love de tout c'que j'ai cru voir " }, { slot: 'IV', text: 'dans tes yeux ' }, { slot: 'V', text: '(dans tes yeux)' } ] },
+              { t: 145.5, segs: [ { slot: 'I', text: "Ça m'a pris du time, " }, { slot: 'IIIm', text: "mais j'ai compris ton jeu" } ] },
+              { t: 153.8, segs: [ { slot: 'IIm', text: "T'aurais sûrement, oui sûrement " }, { slot: 'IV', text: 'préféré que je te déteste' } ] },
+              { t: 161.5, segs: [ { slot: 'IIm', text: 'Mais, ' }, { slot: 'V', text: 'je te dis ' }, { slot: 'I', text: 'merci' } ] }
+            ]
+          },
+          {
+            title: 'Refrain 3 Final & Outro — Modulation +1 demi-ton (02:49 – 03:39)',
+            note: 'En Mi Majeur (E • C#m • F#m • A • B) — en mode Touches Blanches, passe Transpose de +3 à +4 !',
+            lines: [
+              { t: 169.0, segs: [ { slot: 'I_mod', text: "Oui, j'ai eu mal, " }, { slot: 'VIm_mod', text: "j'peux pas mentir un peu" } ] },
+              { t: 173.0, segs: [ { slot: 'IIm_mod', text: "J'étais love de tout c'que j'ai cru voir " }, { slot: 'IV_mod', text: 'dans tes ' }, { slot: 'V_mod', text: 'yeux' } ] },
+              { t: 181.0, segs: [ { slot: 'I_mod', text: "Ça m'a pris du time, " }, { slot: 'VIm_mod', text: "mais j'ai compris ton jeu" } ] },
+              { t: 189.0, segs: [ { slot: 'IIm_mod', text: "T'aurais sûrement, oui sûrement " }, { slot: 'IV_mod', text: 'préféré que je te déteste' } ] },
+              { t: 196.5, segs: [ { slot: 'IIm_mod', text: 'Mais, ' }, { slot: 'V_mod', text: 'je te dis ' }, { slot: 'I_mod', text: 'merci' } ] },
+              { t: 205.0, segs: [ { slot: 'IIm_mod', text: '(Je te dis merci...)  ' }, { slot: 'IV_mod', text: '• •   ' }, { slot: 'I_mod', text: '(Je te dis ' }, { slot: 'V_mod', text: 'merci...)  ' }, { slot: 'I_mod', text: '[Accord final]' } ] }
+            ]
+          }
+        ]
+      },
+
+      la_femme_de_quelquun: {
+        id: 'la_femme_de_quelquun',
+        shortTitle: "La femme de quelqu'un",
+        artist: 'Singuila & Koffi Olomidé',
+        styleBadge: 'Rumba / Afro-Love • 75 BPM',
+        bpmDisplay: '75 BPM',
+        originalKey: 'Eb / Bb Mixolydien (3 bémols)',
+        bpm: 75,
+        mp3: './la_femme_de_quelquun.mp3',
+        ultraLabel: 'Mode Ultra-Zen (3 accords seulement : Bb, Fm, Eb !)',
+        rhythm: {
+          title: 'Balancement Rumba Piano de "La femme de quelqu’un" (75 BPM)',
+          desc: 'Boucle hypnotique de 2 mesures (6,4 sec) tout du long : Bb (2 temps) → Fm (2 temps) → Eb tenu toute la 2e mesure (4 temps) avec rebond rumba chaloupé !',
+          steps: [
+            { top: '1', main: 'MG + MD', sub: 'Basse + Accord' },
+            { top: 'et', main: '(Tenir)', sub: 'Rumba souple' },
+            { top: '2', main: 'MD douce', sub: 'Rebond velouté' },
+            { top: 'et', main: 'MG octave', sub: 'Relance basse' }
+          ],
+          tip: '💡 Pépite absolue : active "Touches Blanches (Transpose +3)" + "Mode Ultra-Zen" → tu joues tout le duo Singuila & Koffi Olomidé avec 3 accords 100% blancs en boucle : G (2 temps) → Dm (2 temps) → C (4 temps) !',
+          demoLoop: ['V', 'IIm', 'I', 'I'],
+          patternType: 'kompa_2beat'
+        },
+        ultraMerge: { IIIm: 'I', VIm: 'I', IV: 'IIm' },
+        slotOrder: ['V', 'IIm', 'I', 'IIIm', 'VIm', 'IV'],
+        ultraSlotOrder: ['V', 'IIm', 'I'],
+        modes: {
+          close: {
+            id: 'close',
+            badge: '⭐ Recommandé (avec MP3)',
+            title: 'Mib / Sib — Main Fixe',
+            subtitle: 'Bb • Fm • Eb • Gm • Cm • Ab',
+            banner: '🎹 <strong>Tonalité originale du MP3 + Main Fixe</strong> : entre Bb (Ré-Fa-Sib), Fm (Do-Fa-Lab) et Eb (Mib-Sol-Sib), ta main droite reste posée au centre du clavier !',
+            tip: '💡 Entre Bb (Ré-Fa-Sib) et Fm (Do-Fa-Lab), la note Fa au milieu reste sous ta main — et sur Eb (Mib-Sol-Sib), ton auriculaire (5) retrouve directement le Sib !',
+            chords: {
+              V:    { name: 'Bb', frNotes: 'Ré • Fa • Sib',  lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [62, 65, 70], rhFingers: [1, 2, 5], tag: '2 temps' },
+              IIm:  { name: 'Fm', frNotes: 'Do • Fa • Lab',  lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [60, 65, 68], rhFingers: [1, 3, 5], tag: '2 temps (Fa commun)' },
+              I:    { name: 'Eb', frNotes: 'Mib • Sol • Sib',lhName: 'Mib (Eb2)', bassMidi: 39, rhMidis: [63, 67, 70], rhFingers: [1, 3, 5], tag: '4 temps (Sib commun)' },
+              IIIm: { name: 'Gm', frNotes: 'Ré • Sol • Sib', lhName: 'Sol (G2)',  bassMidi: 43, rhMidis: [62, 67, 70], rhFingers: [1, 3, 5], tag: 'Couleur Rumba' },
+              VIm:  { name: 'Cm', frNotes: 'Do • Mib • Sol', lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 63, 67], rhFingers: [1, 2, 5], tag: 'Pré-Refrain' },
+              IV:   { name: 'Ab', frNotes: 'Do • Mib • Lab', lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [60, 63, 68], rhFingers: [1, 2, 5], tag: 'Passage doux' }
+            }
+          },
+          white: {
+            id: 'white',
+            badge: '⚪ 100% Touches Blanches (+3)',
+            title: 'Do / Sol (Transpose +3)',
+            subtitle: 'G • Dm • C • Em • Am • F',
+            banner: '⚪ <strong>ZÉRO touche noire du début à la fin !</strong> Règle ton piano numérique sur <strong>Transpose +3</strong> : les 6 accords sont 100% sur les touches blanches, et la boucle principale devient <strong>G → Dm → C</strong> !',
+            tip: '💡 Regarde G (Ré-Sol-Si) et Dm (Ré-Fa-La) : ton pouce (1) reste collé sur le Ré, puis descend d’une touche sur Do pour C (Do-Mi-Sol) !',
+            chords: {
+              V:    { name: 'G',  frNotes: 'Ré • Sol • Si',  lhName: 'Sol (G2)', bassMidi: 43, rhMidis: [62, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIm:  { name: 'Dm', frNotes: 'Ré • Fa • La',   lhName: 'Ré (D3)',  bassMidi: 50, rhMidis: [62, 65, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              I:    { name: 'C',  frNotes: 'Do • Mi • Sol',  lhName: 'Do (C3)',  bassMidi: 48, rhMidis: [60, 64, 67], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              IIIm: { name: 'Em', frNotes: 'Mi • Sol • Si',  lhName: 'Mi (E2)',  bassMidi: 40, rhMidis: [64, 67, 71], rhFingers: [1, 3, 5], tag: '100% blanc' },
+              VIm:  { name: 'Am', frNotes: 'Do • Mi • La',   lhName: 'La (A2)',  bassMidi: 45, rhMidis: [60, 64, 69], rhFingers: [1, 2, 5], tag: '100% blanc' },
+              IV:   { name: 'F',  frNotes: 'Do • Fa • La',   lhName: 'Fa (F2)',  bassMidi: 41, rhMidis: [60, 65, 69], rhFingers: [1, 3, 5], tag: '100% blanc' }
+            }
+          },
+          root: {
+            id: 'root',
+            badge: '🎵 Classique (avec MP3)',
+            title: 'Mib / Sib — Base',
+            subtitle: 'Positions fondamentales',
+            banner: '🎹 <strong>Tonalité du MP3 en état fondamental</strong> : empreinte régulière 1-3-5 à 3 doigts.',
+            tip: '💡 Laisse bien durer Eb deux fois plus longtemps que Bb et Fm !',
+            chords: {
+              V:    { name: 'Bb', frNotes: 'Sib • Ré • Fa',  lhName: 'Sib (Bb2)', bassMidi: 46, rhMidis: [70, 74, 77], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              IIm:  { name: 'Fm', frNotes: 'Fa • Lab • Do',  lhName: 'Fa (F2)',   bassMidi: 41, rhMidis: [65, 68, 72], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              I:    { name: 'Eb', frNotes: 'Mib • Sol • Sib',lhName: 'Mib (Eb2)', bassMidi: 39, rhMidis: [63, 67, 70], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              IIIm: { name: 'Gm', frNotes: 'Sol • Sib • Ré', lhName: 'Sol (G2)',  bassMidi: 43, rhMidis: [67, 70, 74], rhFingers: [1, 3, 5], tag: 'Fondamental' },
+              VIm:  { name: 'Cm', frNotes: 'Do • Mib • Sol', lhName: 'Do (C3)',   bassMidi: 48, rhMidis: [60, 63, 67], rhFingers: [1, 2, 5], tag: 'Fondamental' },
+              IV:   { name: 'Ab', frNotes: 'Lab • Do • Mib', lhName: 'Lab (Ab2)', bassMidi: 44, rhMidis: [68, 72, 75], rhFingers: [1, 3, 5], tag: 'Fondamental' }
+            }
+          }
+        },
+        sections: [
+          {
+            title: 'Intro Piano & Voix (00:00 – 00:12)',
+            note: '2 tours d’arpèges piano doux sur Bb (2 temps) → Fm (2 temps) → Eb (4 temps)',
+            lines: [
+              { t: 0.4, segs: [ { slot: 'V', text: '[Piano Rumba]  Ooooh ' }, { slot: 'IIm', text: 'oh-eh... ' }, { slot: 'I', text: 'ih-ih-ih-ih...' } ] },
+              { t: 6.5, segs: [ { slot: 'V', text: 'Ooooh ' }, { slot: 'IIm', text: 'oh-oh... ' }, { slot: 'I', text: 'mmh-mmh...' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 1 (Singuila — 00:12 – 00:38)',
+            note: 'Chaque ligne = 1 boucle complète de 6,4 sec : Bb (2t) → Fm (2t) → Eb (4t)',
+            lines: [
+              { t: 12.6, segs: [ { slot: 'V', text: 'Tu as toujours été belle, ' }, { slot: 'IIm', text: 'tu as au moins ça pour toi, ' }, { slot: 'I', text: 'tu étais naturelle, ' }, { slot: 'IIIm', text: 'je te préférais comme ça' } ] },
+              { t: 19.2, segs: [ { slot: 'V', text: '(Mmh...)  ' }, { slot: 'IIm', text: '• •   ' }, { slot: 'I', text: '• • • •' } ] },
+              { t: 25.0, segs: [ { slot: 'V', text: "J'ai ôté tes guenilles, " }, { slot: 'IIm', text: "j't'ai mis tes vêtements de choix, " }, { slot: 'I', text: 'car à mes yeux tu brillais, ' }, { slot: 'IIIm', text: "j'voulais qu'tout l'monde le voie" } ] },
+              { t: 32.0, segs: [ { slot: 'V', text: '(Oh-oh...)  ' }, { slot: 'IIm', text: '• •   ' }, { slot: 'I', text: '• • • •' } ] }
+            ]
+          },
+          {
+            title: 'Pré-Refrain 1 (00:38 – 00:51)',
+            note: 'Ouverture nostalgique sur Cm → Fm → Eb',
+            lines: [
+              { t: 38.0, segs: [ { slot: 'VIm', text: 'En un claquement de doigts, ' }, { slot: 'IIm', text: 'le monde a changé, ' }, { slot: 'I', text: 'ne parlant que de toi' } ] },
+              { t: 44.2, segs: [ { slot: 'V', text: 'Dès que les enchères ' }, { slot: 'IIm', text: 'se sont mises à grimper, ' }, { slot: 'I', text: "je n'faisais plus le poids" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 1 (00:51 – 01:16)',
+            note: 'Même boucle royale : Bb (2t) → Fm (2t) → Eb (4t)',
+            lines: [
+              { t: 50.8, segs: [ { slot: 'V', text: "Aujourd'hui j'peux plus t'appeler, " }, { slot: 'IIm', text: "même moi je n'peux plus t'appeler, " }, { slot: 'I', text: 'personne ne peut plus te parler...' } ] },
+              { t: 57.5, segs: [ { slot: 'V', text: "T'es la femme " }, { slot: 'IIm', text: "de quelqu'un...  " }, { slot: 'I', text: '(la femme de quelqu’un)' } ] },
+              { t: 63.8, segs: [ { slot: 'V', text: "Mes sentiments n'ont pas changé, " }, { slot: 'IIm', text: "mes sentiments n'ont pas changé, " }, { slot: 'I', text: "mais on n'peut plus te déranger..." } ] },
+              { t: 70.2, segs: [ { slot: 'V', text: 'Tu es la femme ' }, { slot: 'IIm', text: "de quelqu'un...  " }, { slot: 'I', text: '• •' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 2 & Pré-Refrain 2 (01:16 – 01:55)',
+            note: 'Toujours la même boucle sans effort sous les doigts',
+            lines: [
+              { t: 76.5,  segs: [ { slot: 'V', text: 'Tu es devenue comme celles ' }, { slot: 'IIm', text: "que tu n'supportais pas, " }, { slot: 'I', text: "un peu superficielle, qu'est-ce que tu fous là-bas ?" } ] },
+              { t: 88.8,  segs: [ { slot: 'V', text: "La vérité est qu'il " }, { slot: 'IIm', text: 'a fait la même chose que moi, ' }, { slot: 'I', text: "donc plus que lui je dois briller si j'veux que tu me retendes les bras" } ] },
+              { t: 101.8, segs: [ { slot: 'V', text: "L'autre fois tu m'as vu, " }, { slot: 'IIm', text: "tu n't'es pas arrêtée, " }, { slot: 'I', text: 'tu as passé ton chemin' } ] },
+              { t: 108.2, segs: [ { slot: 'VIm', text: 'Mon ego et mon cœur ' }, { slot: 'IIm', text: 'se sont émiettés, ' }, { slot: 'I', text: "pour toi je n'vaux plus rien" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 2 (01:55 – 02:20)',
+            note: '',
+            lines: [
+              { t: 115.0, segs: [ { slot: 'V', text: "Aujourd'hui j'peux plus t'appeler, " }, { slot: 'IIm', text: "même moi je n'peux plus t'appeler, " }, { slot: 'I', text: 'personne ne peut plus te parler...' } ] },
+              { t: 121.5, segs: [ { slot: 'V', text: "T'es la femme " }, { slot: 'IIm', text: "de quelqu'un..." } ] },
+              { t: 127.8, segs: [ { slot: 'V', text: "Mes sentiments n'ont pas changé, " }, { slot: 'IIm', text: "mes sentiments n'ont pas changé, " }, { slot: 'I', text: "mais on n'peut plus te déranger..." } ] },
+              { t: 134.5, segs: [ { slot: 'V', text: 'Tu es la femme ' }, { slot: 'IIm', text: "de quelqu'un...  " }, { slot: 'I', text: '(Hum, Grand Mopao...)' } ] }
+            ]
+          },
+          {
+            title: 'Couplet 3 & Pont Parlé (Koffi Olomidé — 02:20 – 03:18)',
+            note: 'Rumba congolaise veloutée : garde exactement la même boucle Bb → Fm → Eb !',
+            lines: [
+              { t: 140.5, segs: [ { slot: 'V', text: 'Hum, tosalela ye kutu nini eh, ' }, { slot: 'IIm', text: 'vie na ye eza ya ye... ' }, { slot: 'I', text: 'akosala nini na ba paroles eh' } ] },
+              { t: 153.2, segs: [ { slot: 'V', text: 'Tika ye atonga ya ye la vie, ' }, { slot: 'IIm', text: 'lokola mwana ndeke, ' }, { slot: 'I', text: 'na moke moke...' } ] },
+              { t: 166.0, segs: [ { slot: 'V', text: 'Mademoiselle a quitté les banlieues ' }, { slot: 'IIm', text: 'pour habiter dans le 16ème, ' }, { slot: 'I', text: 'elle ne mange que du caviar' } ] },
+              { t: 173.0, segs: [ { slot: 'V', text: 'Dans la vie y a pas de hasard...  ' }, { slot: 'IIm', text: '• •   ' }, { slot: 'I', text: '• • • •' } ] },
+              { t: 185.0, segs: [ { slot: 'V', text: "« Est-ce que ce n'est pas bien ça, jeune homme ? " }, { slot: 'IIm', text: '• •  ' }, { slot: 'I', text: "Ton ex, c'est ma femme. Son homme, c'est moi ! »" } ] }
+            ]
+          },
+          {
+            title: 'Refrain 3, Duo Final & Solo Piano Outro (03:18 – 04:22)',
+            note: 'Duo Singuila & Koffi puis magnifique solo piano final sur la même boucle jusqu’au fondu !',
+            lines: [
+              { t: 198.2, segs: [ { slot: 'V', text: "Aujourd'hui j'peux plus t'appeler, " }, { slot: 'IIm', text: "même moi je n'peux plus t'appeler, " }, { slot: 'I', text: 'personne ne peut plus te parler...' } ] },
+              { t: 204.6, segs: [ { slot: 'V', text: "T'es la femme " }, { slot: 'IIm', text: "de quelqu'un..." } ] },
+              { t: 211.0, segs: [ { slot: 'V', text: "Mes sentiments n'ont pas changé, " }, { slot: 'IIm', text: "mes sentiments n'ont pas changé, " }, { slot: 'I', text: "mais on n'peut plus te déranger..." } ] },
+              { t: 217.5, segs: [ { slot: 'V', text: 'Tu es la femme ' }, { slot: 'IIm', text: "de quelqu'un..." } ] },
+              { t: 224.0, segs: [ { slot: 'V', text: '(Duo Outro)  Osali na ye nini eh... ' }, { slot: 'IIm', text: 'Tais-toi, éloigne-toi... ' }, { slot: 'I', text: 'Zala mosika...' } ] },
+              { t: 236.8, segs: [ { slot: 'V', text: 'Éloigne-toi... ' }, { slot: 'IIm', text: 'Tais-toi, éloigne-toi... ' }, { slot: 'I', text: 'Zala mosika...' } ] },
+              { t: 249.0, segs: [ { slot: 'V', text: '[Solo Piano Final]  • •   ' }, { slot: 'IIm', text: '• •   ' }, { slot: 'IV', text: '• •   ' }, { slot: 'I', text: '• • • •  (Fondu)' } ] }
+            ]
+          }
+        ]
       }
     };
 
@@ -1562,7 +1882,9 @@
       'inkompatible_live',
       'himalaya',
       'un_mal_pour_un_bien',
-      'tricheur'
+      'tricheur',
+      'merci',
+      'la_femme_de_quelquun'
     ];
     let currentSongId = 'himalaya';
     let currentMode = 'close';
@@ -2051,7 +2373,7 @@
     }
 
     // Initialize
-    selectSong('himalaya');
+    selectSong('merci');
   
 
     // Tablet Extras: Theme Switcher & Screen Wake Lock (keeps tablet awake on piano stand!)
