@@ -1,4 +1,4 @@
-# 🎹 Piano Tabs — Accompagnement Piano (8 Titres • 3 Doigts Max)
+# 🎹 Piano Tabs — Accompagnement Piano (10 Titres • 3 Doigts Max)
 
 Pupitre interactif d'accompagnement au piano pensé pour tablette et ordinateur :
 - **Main Gauche (1 doigt)** : fondamentale de basse
@@ -6,7 +6,7 @@ Pupitre interactif d'accompagnement au piano pensé pour tablette et ordinateur 
 - **Synthé Piano Web Audio & Boîte à rythme d'accompagnement** intégrés (zéro dépendance externe)
 - **Mode Tablette / Pupitre** : anti-veille d'écran (`Wake Lock`), thème Jour/Nuit, Auto-Scroll et suivi karaoké en chargeant un MP3 local.
 
-### Répertoire actuel (8 chansons)
+### Répertoire complet (10 chansons)
 1. **Iliona** — *Si tu m'aimes demain* (105 BPM • Fa Majeur)
 2. **Vacra & Nemir** — *Souvenirs* (96 BPM • Fa# mineur)
 3. **Tiakola** — *Cœur De Pirate* (71 BPM • Fa# mineur)
@@ -15,5 +15,7 @@ Pupitre interactif d'accompagnement au piano pensé pour tablette et ordinateur 
 6. **Vacra & GIMS** — *Himalaya* (126 BPM • Do# mineur)
 7. **Marine & Danyl** — *Un mal pour un bien* (81 BPM • La Majeur)
 8. **Marine** — *Tricheur* (95 BPM • Sol# mineur)
+9. **Abou Tall** — *MERCI* (91 BPM • Mib Majeur → Mi Majeur)
+10. **Singuila & Koffi Olomidé** — *La femme de quelqu'un* (75 BPM • Mib Majeur / Sib Mixolydien)
 
 👉 **Accès direct Tablette / Mobile** : [https://gillesbayala.github.io/piano-tabs/](https://gillesbayala.github.io/piano-tabs/)
