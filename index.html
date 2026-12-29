@@ -73,6 +73,7 @@
     .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
     .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
     .border { border-width: 1px; border-style: solid; border-color: var(--border); }
+    .border-2 { border-width: 2px; border-style: solid; border-color: var(--border); }
     .border-t { border-top: 1px solid var(--card-border); }
     .border-b { border-bottom: 1px solid var(--card-border); }
     .border-l-2 { border-left-width: 3px; border-left-style: solid; }
@@ -86,6 +87,7 @@
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-r-lg { border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
+    .p-2 { padding: 0.5rem; }
     .p-2\.5 { padding: 0.625rem; }
     .p-3 { padding: 0.75rem; }
     .p-4 { padding: 1rem; }
@@ -94,6 +96,7 @@
     .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
     .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
     .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
     .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
     .pt-1 { padding-top: 0.25rem; }
@@ -117,6 +120,7 @@
     .items-end { align-items: flex-end; }
     .items-baseline { align-items: baseline; }
     .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 0.25rem; }
     .gap-1\.5 { gap: 0.375rem; }
     .gap-2 { gap: 0.5rem; }
     .gap-2\.5 { gap: 0.625rem; }
@@ -125,6 +129,7 @@
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
     .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .w-full { width: 100%; }
+    .w-44 { width: 11rem; }
     .w-48 { width: 12rem; }
     .w-72 { width: 18rem; }
     .max-w-full { max-width: 100%; }
@@ -159,6 +164,9 @@
     .select-none { user-select: none; -webkit-user-select: none; }
     .cursor-pointer { cursor: pointer; }
     .hidden { display: none !important; }
+    .sticky { position: -webkit-sticky; position: sticky; }
+    .top-2 { top: 0.5rem; }
+    .z-40 { z-index: 40; }
     .fixed { position: fixed; }
     .bottom-4 { bottom: 1rem; }
     .right-4 { right: 1rem; }
@@ -170,6 +178,7 @@
     .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
 
     @media (min-width: 640px) {
+      .sm\:inline { display: inline !important; }
       .sm\:p-6 { padding: 1.5rem; }
       .sm\:pb-0 { padding-bottom: 0; }
       .sm\:w-auto { width: auto; }
@@ -183,7 +192,10 @@
       .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     }
 
     .chord-token {
@@ -199,11 +211,17 @@
       text-decoration: underline;
     }
     .lyric-block {
+      scroll-margin-top: 210px;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .lyric-block.active-line {
       background-color: var(--secondary);
       border-left-color: var(--primary);
+    }
+    .pinned-chord-card.pinned-chord-active {
+      border-color: var(--primary);
+      background-color: var(--secondary);
+      box-shadow: 0 0 0 1.5px var(--primary);
     }
     .groove-step.active-beat {
       transform: scale(1.04);
@@ -249,6 +267,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnPinTop" onclick="togglePinChords()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center gap-1.5">
+            <span>📌</span>
+            <span id="pinTopLabel">Épingler les accords</span>
+          </button>
           <button id="btnScroll" onclick="toggleAutoScroll()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center gap-1.5">
             <span id="scrollIcon">▶</span>
             <span id="scrollLabel">Auto-Scroll</span>
@@ -292,13 +314,39 @@
       </div>
     </div>
 
+    <!-- Sticky Pinned Chords Bar (Ultimate Guitar style) -->
+    <div id="pinnedChordsBar" class="hidden sticky top-2 z-40 bg-[var(--card)] border-2 border-[var(--primary)] shadow-lg rounded-xl p-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">📌 ACCORDS ÉPINGLÉS</span>
+          <span id="pinnedBarTitle" class="text-xs font-semibold truncate"></span>
+          <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">• Touche un accord pour l'écouter</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnPinScroll" onclick="toggleAutoScroll()" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            ▶ Scroll
+          </button>
+          <button onclick="togglePinChords()" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            ✕ Désépingler
+          </button>
+        </div>
+      </div>
+      <div id="pinnedChordsGrid" class="flex overflow-x-auto sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-2 pb-1 sm:pb-0"></div>
+    </div>
+
     <!-- Piano Keyboards Card -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+    <div id="pianoKeyboardsCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-bold">Accords d'accompagnement <span class="font-normal text-xs text-[var(--muted-foreground)]">(touche un clavier pour entendre Basse MG + Accord MD)</span></h2>
-        <span class="text-xs text-[var(--muted-foreground)]">
-          Doigts MD : <strong>1</strong>=Pouce • <strong>2</strong>=Index • <strong>3</strong>=Majeur • <strong>4</strong>=Annulaire • <strong>5</strong>=Auriculaire
-        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-[var(--muted-foreground)]">
+            Doigts MD : <strong>1</strong>=Pouce • <strong>2</strong>=Index • <strong>3</strong>=Majeur • <strong>4</strong>=Annulaire • <strong>5</strong>=Auriculaire
+          </span>
+          <button id="btnPinCard" onclick="togglePinChords()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-[var(--primary)] text-[var(--primary)] flex items-center gap-1">
+            <span>📌</span>
+            <span>Épingler en haut</span>
+          </button>
+        </div>
       </div>
       <div id="pianoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       <p id="transitionTip" class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]"></p>
@@ -1886,9 +1934,13 @@
       'merci',
       'la_femme_de_quelquun'
     ];
-    let currentSongId = 'himalaya';
+    let currentSongId = 'merci';
     let currentMode = 'close';
     let ultraSimple = false;
+    let chordsPinned = false;
+    try { chordsPinned = localStorage.getItem('pianoTabs_pinChords') === '1'; } catch (e) {}
+    let activePinnedSlots = [];
+    let pinnedUsingMod = false;
     let fontSizePx = 15;
     let autoScrollTimer = null;
     let scrollSpeedIdx = 2;
@@ -1970,10 +2022,12 @@
       playPianoNote(chord.bassMidi, 0, 1.5, 0.16);
       chord.rhMidis.forEach((m, idx) => playPianoNote(m, 0.014 * idx, 1.45, 0.12));
 
-      if (showPopup) {
+      if (chordsPinned) {
+        highlightPinnedSlots([effSlot], true);
+      } else if (showPopup) {
         const toast = document.getElementById('chordToast');
         document.getElementById('toastTitle').textContent = chord.name + ' — MD : ' + chord.frNotes;
-        document.getElementById('toastDiagram').innerHTML = buildPianoSVG(chord);
+        document.getElementById('toastDiagram').innerHTML = buildPianoSVG(chord, false);
         document.getElementById('toastNotes').textContent = 'Main Gauche (1 doigt) : ' + chord.lhName;
         toast.classList.remove('hidden');
       }
@@ -1992,36 +2046,42 @@
       { midi: 73, afterWhite: 7 }, { midi: 75, afterWhite: 8 }, { midi: 78, afterWhite: 10 }
     ];
 
-    function buildPianoSVG(chord) {
-      const pad = 4, wW = 23, wH = 96, bW = 15, bH = 58;
+    function buildPianoSVG(chord, compact = false) {
+      const pad = 4, wW = 23;
+      const wH = compact ? 74 : 96;
+      const bW = 15;
+      const bH = compact ? 42 : 58;
+      const y = compact ? 3 : 4;
       const totalW = pad * 2 + WHITE_KEYS.length * wW;
-      const totalH = wH + 8;
+      const totalH = wH + (compact ? 6 : 8);
 
       const fingerByMidi = {};
       chord.rhMidis.forEach((m, i) => { fingerByMidi[m] = chord.rhFingers[i]; });
 
       let svg = `<svg viewBox="0 0 ${totalW} ${totalH}" class="w-full h-auto select-none" role="img" aria-label="Clavier ${chord.name}">`;
       WHITE_KEYS.forEach((wk, i) => {
-        const x = pad + i * wW, y = 4;
+        const x = pad + i * wW;
         const isPressed = fingerByMidi[wk.midi] !== undefined;
         const fill = isPressed ? 'var(--primary)' : '#f8fafc';
         const textFill = isPressed ? 'var(--primary-foreground)' : '#475569';
         svg += `<rect x="${x + 0.5}" y="${y}" width="${wW - 1}" height="${wH}" rx="3" fill="${fill}" stroke="#334155" stroke-width="1.1" />`;
         if (isPressed) {
-          svg += `<text x="${x + wW / 2}" y="${y + wH - 22}" font-size="13" font-weight="bold" text-anchor="middle" fill="${textFill}">${fingerByMidi[wk.midi]}</text>`;
-          svg += `<text x="${x + wW / 2}" y="${y + wH - 7}" font-size="12" font-weight="600" text-anchor="middle" fill="${textFill}">${wk.label}</text>`;
+          const fy = compact ? (y + wH - 20) : (y + wH - 22);
+          const ly = compact ? (y + wH - 5) : (y + wH - 7);
+          svg += `<text x="${x + wW / 2}" y="${fy}" font-size="13" font-weight="bold" text-anchor="middle" fill="${textFill}">${fingerByMidi[wk.midi]}</text>`;
+          svg += `<text x="${x + wW / 2}" y="${ly}" font-size="12" font-weight="600" text-anchor="middle" fill="${textFill}">${wk.label}</text>`;
         } else if (wk.midi === 60 || wk.midi === 72 || wk.midi === 65) {
-          svg += `<text x="${x + wW / 2}" y="${y + wH - 8}" font-size="12" text-anchor="middle" fill="#94a3b8">${wk.label}</text>`;
+          svg += `<text x="${x + wW / 2}" y="${y + wH - (compact ? 6 : 8)}" font-size="12" text-anchor="middle" fill="#94a3b8">${wk.label}</text>`;
         }
       });
 
       BLACK_KEYS.forEach(bk => {
-        const x = pad + (bk.afterWhite + 1) * wW - bW / 2, y = 4;
+        const x = pad + (bk.afterWhite + 1) * wW - bW / 2;
         const isPressed = fingerByMidi[bk.midi] !== undefined;
         const fill = isPressed ? 'var(--primary)' : '#1e293b';
         svg += `<rect x="${x}" y="${y}" width="${bW}" height="${bH}" rx="2.5" fill="${fill}" stroke="#0f172a" stroke-width="1.2" />`;
         if (isPressed) {
-          svg += `<text x="${x + bW / 2}" y="${y + bH - 10}" font-size="12" font-weight="bold" text-anchor="middle" fill="var(--primary-foreground)">${fingerByMidi[bk.midi]}</text>`;
+          svg += `<text x="${x + bW / 2}" y="${y + bH - (compact ? 8 : 10)}" font-size="12" font-weight="bold" text-anchor="middle" fill="var(--primary-foreground)">${fingerByMidi[bk.midi]}</text>`;
         }
       });
       svg += `</svg>`;
@@ -2093,6 +2153,101 @@
       `).join('');
     }
 
+    function getPinnedSlotsForCurrentState(useMod = false) {
+      const song = SONGS[currentSongId];
+      const mode = song.modes[currentMode];
+      const baseSlots = ultraSimple ? song.ultraSlotOrder : song.slotOrder;
+      if (useMod && mode.chords['I_mod']) {
+        const modCandidates = ['I_mod', 'VIm_mod', 'IIm_mod', 'V_mod', 'IV_mod'];
+        return modCandidates.filter(s => mode.chords[s] && !(ultraSimple && song.ultraMerge && song.ultraMerge[s]));
+      }
+      return baseSlots;
+    }
+
+    function syncPinUI() {
+      const bar = document.getElementById('pinnedChordsBar');
+      const fullCard = document.getElementById('pianoKeyboardsCard');
+      const btnTop = document.getElementById('btnPinTop');
+      const lblTop = document.getElementById('pinTopLabel');
+
+      if (chordsPinned) {
+        bar.classList.remove('hidden');
+        fullCard.classList.add('hidden');
+        document.getElementById('chordToast').classList.add('hidden');
+        if (btnTop) {
+          btnTop.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 flex items-center gap-1.5';
+        }
+        if (lblTop) lblTop.textContent = 'Accords épinglés';
+      } else {
+        bar.classList.add('hidden');
+        fullCard.classList.remove('hidden');
+        if (btnTop) {
+          btnTop.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 flex items-center gap-1.5';
+        }
+        if (lblTop) lblTop.textContent = 'Épingler les accords';
+      }
+    }
+
+    function renderPinnedChordsBar() {
+      const song = SONGS[currentSongId];
+      const mode = song.modes[currentMode];
+      const slots = getPinnedSlotsForCurrentState(pinnedUsingMod);
+      const grid = document.getElementById('pinnedChordsGrid');
+      const titleEl = document.getElementById('pinnedBarTitle');
+      if (!grid || !titleEl) return;
+
+      titleEl.textContent = song.shortTitle + ' • ' + (pinnedUsingMod ? 'Modulation Finale (+1)' : mode.title);
+
+      const lgCols = slots.length <= 3 ? 'lg:grid-cols-3' : (slots.length === 4 ? 'lg:grid-cols-4' : (slots.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6'));
+      grid.className = `flex overflow-x-auto sm:grid sm:grid-cols-3 ${lgCols} gap-2 pb-1 sm:pb-0`;
+
+      grid.innerHTML = slots.map(slot => {
+        const ch = mode.chords[slot];
+        const isAct = activePinnedSlots.indexOf(slot) !== -1;
+        return `
+          <button onclick="playPianoChordSlot('${slot}', false)" data-pinned-slot="${slot}" class="pinned-chord-card ${isAct ? 'pinned-chord-active' : ''} shrink-0 w-44 sm:w-auto border border-[var(--border)] rounded-lg p-2 bg-[var(--background)] hover:border-[var(--primary)] transition-all text-left flex flex-col justify-between space-y-1">
+            <div class="flex items-baseline justify-between gap-1 w-full">
+              <span class="text-sm font-bold font-mono text-[var(--primary)]">${escapeHtml(ch.name)}</span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] truncate">${escapeHtml(ch.frNotes)}</span>
+            </div>
+            <div class="w-full">${buildPianoSVG(ch, true)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">
+              MG : <strong class="text-[var(--foreground)]">${escapeHtml(ch.lhName)}</strong>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function highlightPinnedSlots(slots, scrollCard = false) {
+      const wantsMod = slots.some(s => s && s.indexOf('_mod') !== -1);
+      if (wantsMod !== pinnedUsingMod) {
+        pinnedUsingMod = wantsMod;
+        activePinnedSlots = slots.slice();
+        renderPinnedChordsBar();
+      } else {
+        activePinnedSlots = slots.slice();
+        document.querySelectorAll('#pinnedChordsGrid .pinned-chord-card').forEach(card => {
+          const s = card.getAttribute('data-pinned-slot');
+          card.classList.toggle('pinned-chord-active', activePinnedSlots.indexOf(s) !== -1);
+        });
+      }
+      if (scrollCard && slots.length > 0 && chordsPinned) {
+        const target = document.querySelector(`#pinnedChordsGrid [data-pinned-slot="${slots[0]}"]`);
+        if (target && window.innerWidth < 640) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+    }
+
+    function togglePinChords() {
+      chordsPinned = !chordsPinned;
+      try { localStorage.setItem('pianoTabs_pinChords', chordsPinned ? '1' : '0'); } catch (e) {}
+      syncPinUI();
+      renderPinnedChordsBar();
+      updatePinnedHighlightFromScroll();
+    }
+
     function renderPianoDiagrams() {
       const song = SONGS[currentSongId];
       const mode = song.modes[currentMode];
@@ -2110,7 +2265,7 @@
               </div>
               <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(ch.tag)}</span>
             </div>
-            <div class="w-full">${buildPianoSVG(ch)}</div>
+            <div class="w-full">${buildPianoSVG(ch, false)}</div>
             <div class="flex flex-wrap items-center justify-between gap-2 w-full text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
               <span>🤚 MG (1 doigt) : <strong class="text-[var(--foreground)]">${escapeHtml(ch.lhName)}</strong></span>
               <span>🔊 Écouter</span>
@@ -2118,6 +2273,9 @@
           </button>
         `;
       }).join('');
+
+      syncPinUI();
+      renderPinnedChordsBar();
     }
 
     function renderTab() {
@@ -2130,6 +2288,7 @@
         const linesHtml = sec.lines.map(line => {
           const idx = lineGlobalIdx++;
           let prevResolved = null;
+          const lineSlots = [];
 
           const chunks = line.segs.map(seg => {
             const rawSlot = seg.slot;
@@ -2139,6 +2298,7 @@
 
             if (rawSlot) {
               resolved = resolveSlot(song, rawSlot);
+              if (lineSlots.indexOf(resolved) === -1) lineSlots.push(resolved);
               if (ultraSimple && rawSlot !== resolved && prevResolved === resolved) {
                 showChord = false;
               } else {
@@ -2159,7 +2319,7 @@
           const secRem = Math.floor(line.t % 60).toString().padStart(2, '0');
 
           return `
-            <div class="lyric-block pl-3 py-1.5 rounded-r-lg border-l-2 border-transparent" data-time="${line.t}" id="lyric-line-${idx}" style="font-size: ${fontSizePx}px;">
+            <div class="lyric-block pl-3 py-1.5 rounded-r-lg border-l-2 border-transparent" data-time="${line.t}" data-slots="${lineSlots.join(',')}" id="lyric-line-${idx}" style="font-size: ${fontSizePx}px;">
               <div class="flex items-end gap-2.5">
                 <button onclick="seekAudio(${line.t})" class="text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--primary)] shrink-0 pb-0.5" title="Aller à ${min}:${secRem}">${min}:${secRem}</button>
                 <div class="flex flex-wrap items-end leading-normal">${chunks}</div>
@@ -2317,16 +2477,50 @@
         if (isAct && !b.classList.contains('active-line')) {
           b.classList.add('active-line');
           b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const sl = (b.dataset.slots || '').split(',').filter(Boolean);
+          if (sl.length) highlightPinnedSlots(sl, true);
         } else if (!isAct) {
           b.classList.remove('active-line');
         }
       });
     });
 
+    function updatePinnedHighlightFromScroll() {
+      if (!chordsPinned) return;
+      if (!audioEl.paused && !audioEl.ended) return;
+      const bar = document.getElementById('pinnedChordsBar');
+      const barBottom = bar ? bar.getBoundingClientRect().bottom : 140;
+      const probeY = Math.max(barBottom + 36, window.innerHeight * 0.38);
+      const blocks = document.querySelectorAll('.lyric-block');
+      let bestBlock = null;
+      let bestDist = Infinity;
+      blocks.forEach(b => {
+        const r = b.getBoundingClientRect();
+        if (r.bottom >= barBottom && r.top <= window.innerHeight) {
+          const mid = (r.top + r.bottom) * 0.5;
+          const dist = Math.abs(mid - probeY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestBlock = b;
+          }
+        }
+      });
+      if (bestBlock) {
+        const sl = (bestBlock.dataset.slots || '').split(',').filter(Boolean);
+        if (sl.length) highlightPinnedSlots(sl, false);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (chordsPinned) updatePinnedHighlightFromScroll();
+    }, { passive: true });
+
     function selectSong(songId) {
       stopPianoGroove();
       document.getElementById('chordToast').classList.add('hidden');
       currentSongId = songId;
+      activePinnedSlots = [];
+      pinnedUsingMod = false;
       renderSongTabs();
       renderHeaderAndModes();
       renderPianoDiagrams();
@@ -2353,14 +2547,17 @@
     }
 
     function toggleAutoScroll() {
+      const pinScrollBtn = document.getElementById('btnPinScroll');
       if (autoScrollTimer) {
         clearInterval(autoScrollTimer);
         autoScrollTimer = null;
         document.getElementById('scrollIcon').textContent = '▶';
         document.getElementById('scrollLabel').textContent = 'Auto-Scroll';
+        if (pinScrollBtn) pinScrollBtn.textContent = '▶ Scroll';
       } else {
         document.getElementById('scrollIcon').textContent = '⏸';
         document.getElementById('scrollLabel').textContent = 'Pause';
+        if (pinScrollBtn) pinScrollBtn.textContent = '⏸ Pause';
         autoScrollTimer = setInterval(() => {
           window.scrollBy(0, SCROLL_SPEEDS[scrollSpeedIdx]);
         }, 55);
